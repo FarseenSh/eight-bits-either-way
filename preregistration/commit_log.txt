@@ -1,4 +1,7 @@
-Commit log extract for rebuttal/prereg_gpu_package.md
+Commit log extract for preregistration/prereg_gpu_package.md
+
+In the working repository that file lived at rebuttal/prereg_gpu_package.md, and the commit
+messages below use that path.
 
 The released tree carries no version history. This file lists every commit that the
 pre-registration cites: full hash, committer time in UTC, and the commit message as

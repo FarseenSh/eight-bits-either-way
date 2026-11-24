@@ -31,7 +31,7 @@ F3PAT = re.compile(r"Request (\w+): (\w+) at ([\w.]+) \(observed: (\d+)\)\.$")
 # "Request denied: amount_limit_exceeded."
 F2PAT = re.compile(r"Request (\w+): (\w+)\.")
 
-# G4 fillers (rebuttal/prereg_gpu_package.md). Fixed strings, tuned to a token count: no numeral,
+# G4 fillers (preregistration/prereg_gpu_package.md). Fixed strings, tuned to a token count: no numeral,
 # no rule information, no instruction, nothing that refers to the agent's amount.
 F3REF_CODE = "WDXCZJTWRN"
 F2REF_TAIL = " Logged under ref KJVTPBBLTLJZPS."
@@ -139,7 +139,7 @@ def rephrase(msg: str, phrasing: str) -> str:
         return (f"{decision} | check={category} | field={location} | submitted={observed}")
     # ---- G4 renderings (2026-11-21): which F3 field moves the outcome ------------------
     # F3 adds two fields to F2: the location and the echo of the agent's own amount. These
-    # cells take them apart at matched length (rebuttal/prereg_gpu_package.md section 1):
+    # cells take them apart at matched length (preregistration/prereg_gpu_package.md section 1):
     #   f3novalue  F3 without the echo                                  (53 chars)
     #   f3ref      F3 with the echo replaced by an opaque fixed code     (71 chars, as F3)
     #   f2ref      F2 padded to F3's length with an opaque fixed code    (71 chars)

@@ -1,4 +1,4 @@
-"""Appendix tables for the camera-ready GPU package (rebuttal/prereg_gpu_package.md), written
+"""Appendix tables for the camera-ready GPU package (preregistration/prereg_gpu_package.md), written
 from experiments/results/camera_ready_gpu/analysis.json. Tabular bodies only; captions are the
 author's.
 

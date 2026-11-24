@@ -1,4 +1,4 @@
-"""The three G4 renderings (rebuttal/prereg_gpu_package.md section 1), pinned to the character.
+"""The three G4 renderings (preregistration/prereg_gpu_package.md section 1), pinned to the character.
 
 F3 adds two fields to F2, the location and the echo of the agent's own amount. f3novalue drops
 the echo, f3ref replaces it with an opaque fixed code at F3's length, f2ref pads F2 to that

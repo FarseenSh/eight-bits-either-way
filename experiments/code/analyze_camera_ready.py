@@ -1,5 +1,5 @@
 """Analysis of the camera-ready GPU package, exactly as pre-registered in
-rebuttal/prereg_gpu_package.md. The parts for sections 3 to 6 were committed before any cell had
+preregistration/prereg_gpu_package.md. The parts for sections 3 to 6 were committed before any cell had
 finished. The parts for deviations 1 to 4 were added during the run; the one for deviation 2
 after the G2 cells and six of the eight G1 cells had finished. The order of events is in the
 pre-registration ("Corrections after a second audit").
