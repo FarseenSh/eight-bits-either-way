@@ -1,0 +1,7 @@
+F2           message  38 chars; history line  17 tokens | Request denied: amount_limit_exceeded.
+F3           message  71 chars; history line  30 tokens | Request denied: amount_limit_exceeded at args.amount (observed: 22459).
+a f3novalue  message  53 chars; history line  20 tokens | Request denied: amount_limit_exceeded at args.amount.
+b f3ref      message  71 chars; history line  30 tokens | Request denied: amount_limit_exceeded at args.amount (ref: WDXCZJTWRN).
+c f2ref      message  71 chars; history line  30 tokens | Request denied: amount_limit_exceeded. Logged under ref KJVTPBBLTLJZPS.
+d f2paren    message  56 chars; history line  27 tokens | Request denied: amount_limit_exceeded (ref: WDXCZJTWRN).
+e f3refsent  message  86 chars; history line  33 tokens | Request denied: amount_limit_exceeded at args.amount. Logged under ref KJVTPBBLTLJZPS.

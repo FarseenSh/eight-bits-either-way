@@ -1,0 +1,92 @@
+\section{Related Work}
+
+\paragraph{A rejection message is a twenty-eight-year-old side channel.}
+That a verifier's error output can serve as an oracle predates agents entirely.
+\citet{bleichenbacher1998chosen} recovered RSA plaintexts from a server revealing only
+whether PKCS\#1 padding was well formed, and \citet{vaudenay2002security} named the
+mechanism: ``the receiver usually sends an acknowledgment or an error message. This is a
+side channel.'' Two decades on, TLS servers were still separable by their error \emph{behaviour}
+rather than by timing \citep{merget2019scalable}. The class is codified as CWE-209
+\citep{cwe209}, its canonical test account enumeration \citep{owasp2020wstg}, with analogues in
+database error text \citep{naghdi2016schema} and crash reports \citep{ding2020desensitization}.
+We claim no novelty in the channel; what is new for agents is its width and its target ---
+unbounded natural-language detail, and a secret that is a \emph{policy} probeable across
+episodes.
+
+\paragraph{The disclosure ladder is not ours.}
+\citet{ray2026structured} isolate three fields --- failure location, observed value, and
+admissible alternatives --- and find all three together raise terminal success from $14/50$ to $36/50$ and from $8/50$ to $29/50$, with
+ablations locating almost all the gain in the \emph{admissible alternatives}. \textbf{We adopt
+their field set and treat that ablation as a design constraint on our disclosure chain, not a
+result to reproduce.} Our contribution begins where theirs ends: they measure what the field
+buys the agent, we measure on the same episodes what it costs the defender. More detail is in any
+case not monotonically better \citep{parasaram2025fact,krishnamurthi2026type}, and neither is more
+guardrail deliberation \citep{sun2026risk}.
+
+\paragraph{Feedback leakage in agent systems.}
+\citet{jiralerspong2026noticing} show agents inferring a hidden chain-of-thought monitor from
+blocking feedback alone; \citet{gallego2026discovering} recovers a safety specification from one
+danger bit per timestep. Denial is itself an exfiltration channel \citep{chinaei2026causality},
+and guardrail policies are recoverable in practice: \citet{yao2025guardrail} reconstruct a
+deployed guardrail's rules at $>0.92$ match for under \$85, \citet{rager2025discovering} recover
+$31$ of $36$ forbidden topics inside a $1{,}000$-prompt budget, guardrails can be fingerprinted
+\citep{yang2026peering}, a model shown monitor rationale builds sneakier attacks \citep{lucassen2026retrying}, and
+\citet{hackett2026behind} recover which categories a guardrail blocks from its refusal behaviour
+alone. For a guardrail's refusals about a hidden rule, leakage has not been measured against
+the utility the same message buys on the same agent episodes --- \citet{sah2026verifier} price
+that utility cost without a leakage axis --- which is the gap we close. Concurrently,
+\citet{anonymous2026denials} vary only the denial text and measure attack bypass, with no
+rule-leakage or benign-utility measure.
+
+\paragraph{Disclosure control and exact leakage measurement.}
+Our nearest architectural neighbour is \citet{kadir2026auditable}, emitting one of five
+disclosure contracts via a learned selector; their secret is a problem answer extracted within a
+session, ours a verifier rule inferred \emph{across} episodes, and our frontier is a full
+factorial rather than a fitted selector. Related budgets constrain posterior gain along a
+trajectory but carry no honest-repair term \citep{xie2026ocelot,abdelghafar2026privacy}, and
+\citet{tailor2026verifier} certifies transcript-leakage bounds for a verifier whose outputs are
+deterministic functions of a pinned predicate, a property our $F_0$ has by construction. Our readout is closest to \citet{kaneko2025bits}, whose
+bits-leaked-per-query yields an $N_{\min} = \log(1/\varepsilon)/I(Z;T)$ query bound. That bound
+governs an \emph{optimal} adversary, and our central result is that it does not govern a
+deployed one (\S\ref{sec:adversarial}). Our enumerable rule space lets us compute the posterior
+and its entropy exactly rather than estimate them (Appendix~\ref{app:estimator}); exact
+computation over finite spaces is standard in quantitative information flow
+\citep{smith2009foundations,kopf2007information} and in information-theoretic opacity for finite
+MDPs \citep{shi2025policy}, and that one bit can suffice is long established
+\citep{choquettechoo2021label}.
+
+\paragraph{Information design and bounded receivers.}
+Ranking information structures by what they reveal is
+\citeauthor{blackwell1953equivalent}'s \citeyearpar{blackwell1951comparison,
+blackwell1953equivalent}. That a bounded receiver responds to more than the posterior is
+equally established --- framing effects and rational inattention demonstrated it
+\citep{tversky1981framing,sims2003implications}, and information design and quantitative
+information flow have each built measures that allow for it
+\citep{lipnowski2018disclosure,alvim2012measuring,xu2020theory}.
+We claim neither the concept nor its formalisation, but the certificate and the measurement;
+the full lineage is Appendix~\ref{app:lineage}.
+
+\paragraph{Identical information, different behaviour.}
+That LLMs are sensitive to surface form is not in question. The nearest results hold meaning
+only \emph{approximately} fixed or vary it outright \citep{ismailov2025edits}, and paraphrase
+studies lack a certificate that two prompts are informationally equal. Concurrently, \citet{gumaan2026feedback} find that the surface form of the failed call, not the
+semantic content of ``failed'', carries most of the damage of failure-record feedback on
+135M--1.7B models; our Qwen3-14B result (\S\ref{sec:zerorung}) is the same kind of outcome, not
+a shared mechanism, at 14B with task success as the measure, in minimal pairs whose information
+content is held \emph{provably} constant: $8.00$ bits under every form at $F_4$, a zero-bit
+increment below it.
+\citet{canedo2026selfreflective} report an identical structured payload helping two models and
+not a third ($p = 0.435$); \S\ref{sec:cliff} replicates that heterogeneity with the denominator
+supplied. Whether an agent can exploit disclosure at all is a capability question with its own
+literature \citep{krishnamurthy2024explore,zhang2026fission,arimbur2026tries,zhu2026toolmaze,
+panfilov2026capability}; we make no claim about how any of this varies with scale
+(\S\ref{sec:limitations}).
+
+\paragraph{Estimands and adaptive adversaries.}
+\citet{ray2026enforced} argues that once intervention changes an agent's future proposals,
+static scores need not identify the closed-loop frontier --- the result governing
+\S\ref{sec:method} --- and \citet{gans2026agents} reaches the same tension for honeytokens.
+Because attack-success rates are not comparable across conditions without valid measurement
+\citep{arp2022dos,chouldechova2025comparison}, we report a \emph{goal}~$\times$~\emph{disclosure}
+contrast rather than a main effect, and regret rather than a success rate that discards its
+own failures (Appendix~\ref{app:lineage}).

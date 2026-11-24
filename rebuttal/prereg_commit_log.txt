@@ -1,0 +1,94 @@
+Commit log extract for rebuttal/prereg_gpu_package.md
+
+The released tree carries no version history. This file lists every commit that the
+pre-registration cites: full hash, committer time in UTC, and the commit message as
+written. Times are the committing machine's clock. A message may contain a statement
+that the pre-registration later withdraws; the pre-registration is the corrected record.
+
+commit 931698ced1d83bfad120b43a901d46ac1e2b0ee6
+time   2026-11-21 15:09:56 UTC
+
+    pre-register the camera-ready GPU package; harness: sampled decoding, pinned revisions, G4 renderings, overwrite guard
+
+    Pre-registration (rebuttal/prereg_gpu_package.md) fixes cells, seeds, samplers, model
+    commits, the G4 filler strings, the deciding test and the outcome rules before any run.
+    Greedy decoding is unchanged: a golden test runs the submission run_cell beside the new one.
+
+commit 539f6b2106fc7331c067b3d41bc188dcd553f636
+time   2026-11-21 15:17:35 UTC
+
+    analysis for the pre-registered GPU package, written before the runs; exact sign-flip test
+
+    analyze_camera_ready.py applies the rules in rebuttal/prereg_gpu_package.md (smoke-tested on
+    stand-in data built from stored cells). stats.signflip_p is exact: zero differences dropped,
+    meet-in-the-middle over the rest.
+
+commit 5975e107b8604035cd7ed9046f99c791749f27ac
+time   2026-11-21 15:30:29 UTC
+
+    pre-registration: record the step 0 outcome and the deviation before further results
+
+    Qwen3-14B reproduces byte for byte; Mistral-24B F1 does not (environment, not code). The
+    section 2 fallback is applied as written; Mistral-24B F0 and F2 on main seeds are added as a
+    descriptive drift check.
+
+commit 303d7cf32ca7ed76c6e2d213ec393aa882e70b7b
+time   2026-11-21 15:32:01 UTC
+
+    analysis: references are the re-runs on this box (pre-registration deviation 1); report reproduction and the Mistral-24B drift
+
+    Committed while the run is in progress, before any new cell has been read.
+
+commit 2fb3aa3cbc4616549ca6e5391e6b133765fe6d1a
+time   2026-11-21 16:52:08 UTC
+
+    pre-registration: deviation 2, the date in Mistral-24B's default system prompt; test and added cells fixed before any further result is read
+
+commit 1f02db0e7009f5176c3f64008e9c43992f2b802b
+time   2026-11-21 16:57:05 UTC
+
+    harness: --template-date fixes the date a chat template reads from the clock; rows record template_date
+
+commit b3d524fcaf148f0b62b85034a4e47e814a43e40b
+time   2026-11-21 16:58:52 UTC
+
+    analysis: Mistral-24B by seed block and by prompt date (pre-registration deviation 2); written before any G2, G1 or G4 result was read
+
+commit d89c001272da70362dc6399a076519c270ba45bc
+time   2026-11-21 17:03:41 UTC
+
+    analysis: record the G4 reference cells' descriptives (reporting only)
+
+commit e6075f6ca56b06748c1e4b96b66cf961a8fb5881
+time   2026-11-21 17:20:56 UTC
+
+    pre-registration: deviation 3, two follow-up G4 renderings that separate the location field from the parenthetical; rule fixed before they run
+
+commit 941179128ecdff8b4b8a0d52d551fd9fe309b8b7
+time   2026-11-21 17:21:57 UTC
+
+    harness and analysis: follow-up renderings f2paren and f3refsent (pre-registration deviation 3); first-reply and first-move counts
+
+commit a9d330ed9ee891aa9a9eb21a791b58a8e0c486b0
+time   2026-11-21 17:45:39 UTC
+
+    pre-registration: deviation 4, renderings (b) and (d) under the G1 sampler on held-out seeds; rule fixed before they run
+
+commit a886dc66e6f8ff1f94386c179e63d41cfbf9641a
+time   2026-11-21 17:46:14 UTC
+
+    analysis: renderings (b) and (d) under sampling (pre-registration deviation 4), written before the cells exist
+
+commit 39b4a7f5e10d72d6a4f7fd69e58526f49846763c
+time   2026-11-21 17:47:53 UTC
+
+    analysis: descriptive table of every Qwen3-14B rendering below F4 (stored and new cells)
+
+commit 640f5c4cfc02b4a4bf9bf8ed50ae2923e6e2c834
+time   2026-11-21 21:17:27 UTC
+
+    harness: the paper's six checkpoints load at a fixed commit by default; --unpinned loads main
+
+    Added after the camera-ready runs; no stored row was made with it. The three
+    commits those runs passed by --revision are unchanged. The other three are the
+    head of main in each repository's history when the stored runs were made.

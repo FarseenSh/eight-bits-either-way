@@ -1,0 +1,6 @@
+21a22
+> httpcore2==2.16.2
+22a24
+> httpx2==2.16.2
+73a76
+> truststore==0.10.5

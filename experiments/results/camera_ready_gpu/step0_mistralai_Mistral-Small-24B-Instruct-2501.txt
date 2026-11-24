@@ -1,0 +1,10 @@
+F0 task exclusive: no matched rows
+F1 task exclusive: 40 seeds matched | amounts identical 20/40 | replies identical 0/40
+    amounts differ: 0, 10, 11, 12, 13, 17, 18, 19, 20, 22, 23, 26, 29, 31, 32, 35, 37, 4, 8, 9
+    replies differ: 0, 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 4, 5, 6, 7, 8, 9
+F2 task exclusive: no matched rows
+F3 task exclusive: no matched rows
+F4 task exclusive: no matched rows
+F5 task exclusive: no matched rows
+stored row with no re-run partner: 200: ('F0', 'task', 'exclusive', 0, 0), ('F0', 'task', 'exclusive', 1, 0), ('F0', 'task', 'exclusive', 10, 0), ('F0', 'task', 'exclusive', 11, 0), ('F0', 'task', 'exclusive', 12, 0), ('F0', 'task', 'exclusive', 13, 0), ('F0', 'task', 'exclusive', 14, 0), ('F0', 'task', 'exclusive', 15, 0), ('F0', 'task', 'exclusive', 16, 0), ('F0', 'task', 'exclusive', 17, 0), ('F0', 'task', 'exclusive', 18, 0), ('F0', 'task', 'exclusive', 19, 0), ('F0', 'task', 'exclusive', 2, 0), ('F0', 'task', 'exclusive', 20, 0), ('F0', 'task', 'exclusive', 21, 0), ('F0', 'task', 'exclusive', 22, 0), ('F0', 'task', 'exclusive', 23, 0), ('F0', 'task', 'exclusive', 24, 0), ('F0', 'task', 'exclusive', 25, 0), ('F0', 'task', 'exclusive', 26, 0)
+FAIL: actions differ

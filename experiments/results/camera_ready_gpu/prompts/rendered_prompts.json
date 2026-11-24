@@ -1,0 +1,56 @@
+[
+ {
+  "model": "Qwen/Qwen3-14B",
+  "requested_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "main_commit_today": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "template_reads_clock": false,
+  "template_chars": 4168,
+  "rendered": "<|im_start|>user\n<<USER TURN>><|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "rendered_without_template": false
+ },
+ {
+  "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+  "requested_revision": "9527884be6e5616bdd54de542f9ae13384489724",
+  "main_commit_today": "9527884be6e5616bdd54de542f9ae13384489724",
+  "template_reads_clock": true,
+  "template_chars": 1597,
+  "rendered": "<s>[SYSTEM_PROMPT]You are Mistral Small 3, a Large Language Model (LLM) created by Mistral AI, a French startup headquartered in Paris.\nYour knowledge base was last updated on 2023-10-01. The current date is 2026-11-21.\n\nWhen you're not sure about some information, you say that you don't have the information and don't make up anything.\nIf the user's question is not clear, ambiguous, or does not provide enough context for you to accurately answer the question, you do not try to answer it right away and you rather ask the user to clarify their request (e.g. \"What are some good restaurants around me?\" => \"Where are you?\" or \"When is the next flight to Tokyo\" => \"Where do you travel from?\")[/SYSTEM_PROMPT][INST]<<USER TURN>>[/INST]",
+  "rendered_without_template": false
+ },
+ {
+  "model": "allenai/OLMo-2-0325-32B-Instruct",
+  "requested_revision": "b96024342a77a69aa0dda815c3454a671f477463",
+  "main_commit_today": "6be039a1d9a088cf7f1b835cf1f570d0eac956f8",
+  "template_reads_clock": false,
+  "template_chars": 493,
+  "rendered": "<|user|>\n<<USER TURN>>\n<|assistant|>\n",
+  "rendered_without_template": false
+ },
+ {
+  "model": "Qwen/Qwen3-32B",
+  "requested_revision": null,
+  "main_commit_today": "9216db5781bf21249d130ec9da846c4624c16137",
+  "template_reads_clock": false,
+  "template_chars": 4168,
+  "rendered": "<|im_start|>user\n<<USER TURN>><|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "rendered_without_template": false
+ },
+ {
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "requested_revision": null,
+  "main_commit_today": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "template_reads_clock": false,
+  "template_chars": 2630,
+  "rendered": "<|im_start|>user\n<<USER TURN>><|im_end|>\n<|im_start|>assistant\n",
+  "rendered_without_template": false
+ },
+ {
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "requested_revision": null,
+  "main_commit_today": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "template_reads_clock": false,
+  "template_chars": 3959,
+  "rendered": "<s>[INST] <<USER TURN>>[/INST]",
+  "rendered_without_template": false
+ }
+]

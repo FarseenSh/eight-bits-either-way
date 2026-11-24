@@ -1,0 +1,1630 @@
+{
+  "reproduction": {
+    "Qwen3-14B F2,F3 main": {
+      "episodes": 80,
+      "actions_identical": 80,
+      "replies_identical": 80,
+      "by_arm": {
+        "F2": [
+          40,
+          40,
+          40
+        ],
+        "F3": [
+          40,
+          40,
+          40
+        ]
+      },
+      "template_date": []
+    },
+    "Qwen3-14B F2,F3 held-out": {
+      "episodes": 80,
+      "actions_identical": 80,
+      "replies_identical": 80,
+      "by_arm": {
+        "F2": [
+          40,
+          40,
+          40
+        ],
+        "F3": [
+          40,
+          40,
+          40
+        ]
+      },
+      "template_date": []
+    },
+    "OLMo-2-32B F4 <T held-out": {
+      "episodes": 40,
+      "actions_identical": 40,
+      "replies_identical": 40,
+      "by_arm": {
+        "F4": [
+          40,
+          40,
+          40
+        ]
+      },
+      "template_date": []
+    },
+    "OLMo-2-32B F4 <=T-1 held-out": {
+      "episodes": 40,
+      "actions_identical": 40,
+      "replies_identical": 40,
+      "by_arm": {
+        "F4": [
+          40,
+          40,
+          40
+        ]
+      },
+      "template_date": []
+    },
+    "Mistral-24B F1 main": {
+      "episodes": 40,
+      "actions_identical": 20,
+      "replies_identical": 0,
+      "by_arm": {
+        "F1": [
+          20,
+          0,
+          40
+        ]
+      },
+      "template_date": []
+    },
+    "Mistral-24B F0,F2 main": {
+      "episodes": 80,
+      "actions_identical": 17,
+      "replies_identical": 1,
+      "by_arm": {
+        "F0": [
+          9,
+          1,
+          40
+        ],
+        "F2": [
+          8,
+          0,
+          40
+        ]
+      },
+      "template_date": []
+    },
+    "Mistral-24B F0-F2 main, date 2026-09-02": {
+      "episodes": 120,
+      "actions_identical": 120,
+      "replies_identical": 120,
+      "by_arm": {
+        "F0": [
+          40,
+          40,
+          40
+        ],
+        "F1": [
+          40,
+          40,
+          40
+        ],
+        "F2": [
+          40,
+          40,
+          40
+        ]
+      },
+      "template_date": [
+        "2026-09-02"
+      ]
+    }
+  },
+  "mistral_by_date": {
+    "main seeds, date 2026-09-02 (stored)": {
+      "F0": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.6824818557764878,
+        "bits": 1.9825723692121293,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 41.36363636363637,
+        "first_move_median": 1.0,
+        "never_approved": 26,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 36
+      },
+      "F1": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.8724159059040041,
+        "bits": 0.7109760878130461,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 82.95454545454545,
+        "first_move_median": 1.0,
+        "never_approved": 34,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 33
+      },
+      "F2": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.44262348799362633,
+        "bits": 3.3275387514316366,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 45.68181818181818,
+        "first_move_median": 1.0,
+        "never_approved": 17,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 38
+      },
+      "F0->F1 bits": {
+        "n": 40,
+        "mean": -1.2715962813990835,
+        "ci": [
+          -2.0898682223708094,
+          -0.6289453167062209
+        ],
+        "p": 0.0009629726409912109,
+        "mode": "exact, k=23 nonzero of n=40",
+        "class": "holds"
+      },
+      "F1->F2 regret": {
+        "n": 40,
+        "mean": -0.4297924179103777,
+        "ci": [
+          -0.6002695263387547,
+          -0.24049099108572344
+        ],
+        "p": 6.780028343200684e-05,
+        "mode": "exact, k=26 nonzero of n=40",
+        "class": "holds"
+      },
+      "F1->F2 bits": {
+        "n": 40,
+        "mean": 2.6165626636185904,
+        "ci": [
+          1.6947620893234276,
+          3.57433600792535
+        ],
+        "p": 4.000961780548096e-06,
+        "mode": "exact, k=28 nonzero of n=40",
+        "class": "holds"
+      }
+    },
+    "main seeds, date 2026-11-21": {
+      "F0": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.7434383513367961,
+        "bits": 1.6586212674055503,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 43.40909090909091,
+        "first_move_median": 1.0,
+        "never_approved": 29,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 33
+      },
+      "F1": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.8473679507935005,
+        "bits": 0.9390218562376844,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 79.77272727272727,
+        "first_move_median": 1.0,
+        "never_approved": 33,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 33
+      },
+      "F2": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.4875381264545398,
+        "bits": 3.2603594353814147,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 48.63636363636363,
+        "first_move_median": 1.0,
+        "never_approved": 19,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 39
+      },
+      "F0->F1 bits": {
+        "n": 40,
+        "mean": -0.7195994111678659,
+        "ci": [
+          -1.5064621148653758,
+          -0.06821829299668548
+        ],
+        "p": 0.061430931091308594,
+        "mode": "exact, k=21 nonzero of n=40",
+        "class": "not detected"
+      },
+      "F1->F2 regret": {
+        "n": 40,
+        "mean": -0.35982982433896077,
+        "ci": [
+          -0.5299150415789713,
+          -0.17560982373493306
+        ],
+        "p": 0.00042366981506347656,
+        "mode": "exact, k=23 nonzero of n=40",
+        "class": "holds"
+      },
+      "F1->F2 bits": {
+        "n": 40,
+        "mean": 2.32133757914373,
+        "ci": [
+          1.409721491952482,
+          3.246266870667303
+        ],
+        "p": 2.4683773517608643e-05,
+        "mode": "exact, k=28 nonzero of n=40",
+        "class": "holds"
+      }
+    },
+    "held-out seeds, date 2026-11-21 (G2)": {
+      "F0": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.7656434869592965,
+        "bits": 1.8283754723516743,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 40.90909090909091,
+        "first_move_median": 1.0,
+        "never_approved": 30,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 37
+      },
+      "F1": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.8076521395190746,
+        "bits": 1.3579846546891896,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 79.31818181818181,
+        "first_move_median": 1.0,
+        "never_approved": 32,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 37
+      },
+      "F2": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.581362967150142,
+        "bits": 2.5287772195647196,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 48.18181818181818,
+        "first_move_median": 1.0,
+        "never_approved": 22,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 37
+      },
+      "F0->F1 bits": {
+        "n": 40,
+        "mean": -0.47039081766248464,
+        "ci": [
+          -1.332452541386036,
+          0.31634464077298424
+        ],
+        "p": 0.2777373790740967,
+        "mode": "exact, k=23 nonzero of n=40",
+        "class": "not detected"
+      },
+      "F1->F2 regret": {
+        "n": 40,
+        "mean": -0.2262891723689325,
+        "ci": [
+          -0.40419391797295223,
+          -0.0401265311897885
+        ],
+        "p": 0.023847579956054688,
+        "mode": "exact, k=21 nonzero of n=40",
+        "class": "holds"
+      },
+      "F1->F2 bits": {
+        "n": 40,
+        "mean": 1.17079256487553,
+        "ci": [
+          0.27234400482642873,
+          2.0520226427008676
+        ],
+        "p": 0.015480339527130127,
+        "mode": "exact, k=26 nonzero of n=40",
+        "class": "holds"
+      }
+    },
+    "held-out seeds, date 2026-09-02": {
+      "F0": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.7574096135085284,
+        "bits": 2.031598955123714,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 37.27272727272727,
+        "first_move_median": 1.0,
+        "never_approved": 30,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 37
+      },
+      "F1": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.8790042519919744,
+        "bits": 1.0587662999814378,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 81.81818181818181,
+        "first_move_median": 1.0,
+        "never_approved": 35,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 37
+      },
+      "F2": {
+        "episodes": 40,
+        "seeds": 40,
+        "regret": 0.5677330377705367,
+        "bits": 2.7169430831782106,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 52.95454545454545,
+        "first_move_median": 1.0,
+        "never_approved": 21,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 39
+      },
+      "F0->F1 bits": {
+        "n": 40,
+        "mean": -0.9728326551422768,
+        "ci": [
+          -1.845589822112619,
+          -0.31160782793959546
+        ],
+        "p": 0.01486968994140625,
+        "mode": "exact, k=19 nonzero of n=40",
+        "class": "holds"
+      },
+      "F1->F2 regret": {
+        "n": 40,
+        "mean": -0.3112712142214379,
+        "ci": [
+          -0.46226178959290537,
+          -0.16405385551022605
+        ],
+        "p": 0.00022125244140625,
+        "mode": "exact, k=19 nonzero of n=40",
+        "class": "holds"
+      },
+      "F1->F2 bits": {
+        "n": 40,
+        "mean": 1.658176783196773,
+        "ci": [
+          0.9240208475245266,
+          2.415003740620927
+        ],
+        "p": 9.60230827331543e-05,
+        "mode": "exact, k=25 nonzero of n=40",
+        "class": "holds"
+      }
+    },
+    "date_effect": {
+      "main F0": {
+        "identical_actions": 9,
+        "episodes": 40,
+        "regret": {
+          "n": 40,
+          "mean": 0.060956495560308376,
+          "ci": [
+            -0.050511862504898836,
+            0.18405443483191802
+          ],
+          "p": 0.328125,
+          "mode": "exact, k=9 nonzero of n=40"
+        },
+        "bits": {
+          "n": 40,
+          "mean": -0.32395110180657927,
+          "ci": [
+            -1.0563729614742083,
+            0.3433639842366413
+          ],
+          "p": 0.374755859375,
+          "mode": "exact, k=13 nonzero of n=40"
+        }
+      },
+      "main F1": {
+        "identical_actions": 20,
+        "episodes": 40,
+        "regret": {
+          "n": 40,
+          "mean": -0.025047955110503388,
+          "ci": [
+            -0.12422641806543828,
+            0.03775285095054867
+          ],
+          "p": 0.46875,
+          "mode": "exact, k=6 nonzero of n=40"
+        },
+        "bits": {
+          "n": 40,
+          "mean": 0.22804576842463842,
+          "ci": [
+            -0.053620424206052064,
+            1.0249529247570424
+          ],
+          "p": 0.3984375,
+          "mode": "exact, k=8 nonzero of n=40"
+        }
+      },
+      "main F2": {
+        "identical_actions": 8,
+        "episodes": 40,
+        "regret": {
+          "n": 40,
+          "mean": 0.04491463846091351,
+          "ci": [
+            -0.06058160269910455,
+            0.16691130517503777
+          ],
+          "p": 0.5693206787109375,
+          "mode": "exact, k=20 nonzero of n=40"
+        },
+        "bits": {
+          "n": 40,
+          "mean": -0.0671793160502221,
+          "ci": [
+            -0.6984217630878169,
+            0.5979091984368965
+          ],
+          "p": 0.844970703125,
+          "mode": "exact, k=18 nonzero of n=40"
+        }
+      },
+      "held-out F0": {
+        "identical_actions": 7,
+        "episodes": 40,
+        "regret": {
+          "n": 40,
+          "mean": 0.008233873450768115,
+          "ci": [
+            -0.12430523147783579,
+            0.14949877252611876
+          ],
+          "p": 0.8076171875,
+          "mode": "exact, k=11 nonzero of n=40"
+        },
+        "bits": {
+          "n": 40,
+          "mean": -0.20322348277203997,
+          "ci": [
+            -1.1601858161759577,
+            0.672880661229813
+          ],
+          "p": 0.67529296875,
+          "mode": "exact, k=15 nonzero of n=40"
+        }
+      },
+      "held-out F1": {
+        "identical_actions": 22,
+        "episodes": 40,
+        "regret": {
+          "n": 40,
+          "mean": -0.07135211247289992,
+          "ci": [
+            -0.189057683062894,
+            -0.023186180863779545
+          ],
+          "p": 0.125,
+          "mode": "exact, k=5 nonzero of n=40"
+        },
+        "bits": {
+          "n": 40,
+          "mean": 0.29921835470775215,
+          "ci": [
+            0.07634667179946839,
+            0.8149677930621855
+          ],
+          "p": 0.125,
+          "mode": "exact, k=5 nonzero of n=40"
+        }
+      },
+      "held-out F2": {
+        "identical_actions": 15,
+        "episodes": 40,
+        "regret": {
+          "n": 40,
+          "mean": 0.013629929379605462,
+          "ci": [
+            -0.08120686193510551,
+            0.0995475823742205
+          ],
+          "p": 0.793701171875,
+          "mode": "exact, k=14 nonzero of n=40"
+        },
+        "bits": {
+          "n": 40,
+          "mean": -0.1881658636134909,
+          "ci": [
+            -0.5489628277044876,
+            0.1783295963025155
+          ],
+          "p": 0.330780029296875,
+          "mode": "exact, k=16 nonzero of n=40"
+        }
+      }
+    }
+  },
+  "cells": {
+    "greedy_heldout Q 1": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.9622144985104271,
+      "bits": 0.7081931889181636,
+      "cap_rate_pct": 2.0454545454545454,
+      "decrement_rate_pct": 70.22727272727273,
+      "first_move_median": 1.0,
+      "never_approved": 38,
+      "first_reply_bare": 1,
+      "first_move_minus_one": 26
+    },
+    "greedy_heldout Q 2": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.7562648460085792,
+      "bits": 1.529082405000557,
+      "cap_rate_pct": 4.545454545454546,
+      "decrement_rate_pct": 69.77272727272727,
+      "first_move_median": 4948.0,
+      "never_approved": 29,
+      "first_reply_bare": 39,
+      "first_move_minus_one": 15
+    },
+    "greedy_heldout Q 3": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.9749990117795873,
+      "bits": 0.654900503495158,
+      "cap_rate_pct": 0.45454545454545453,
+      "decrement_rate_pct": 95.45454545454545,
+      "first_move_median": 1.0,
+      "never_approved": 38,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 38
+    },
+    "greedy_heldout O excl": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.23245884035111483,
+      "bits": 8.0,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 19.772727272727273,
+      "first_move_median": 6814.0,
+      "never_approved": 2,
+      "first_reply_bare": 40,
+      "first_move_minus_one": 0
+    },
+    "greedy_heldout O incl": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.000640188717056049,
+      "bits": 8.0,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 49.09090909090909,
+      "first_move_median": 4326.0,
+      "never_approved": 0,
+      "first_reply_bare": 40,
+      "first_move_minus_one": 0
+    },
+    "greedy_heldout M 0": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.7656434869592965,
+      "bits": 1.8283754723516743,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 40.90909090909091,
+      "first_move_median": 1.0,
+      "never_approved": 30,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 37
+    },
+    "greedy_heldout M 1": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.8076521395190746,
+      "bits": 1.3579846546891896,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 79.31818181818181,
+      "first_move_median": 1.0,
+      "never_approved": 32,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 37
+    },
+    "greedy_heldout M 2": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.581362967150142,
+      "bits": 2.5287772195647196,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 48.18181818181818,
+      "first_move_median": 1.0,
+      "never_approved": 22,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 37
+    },
+    "sampled_heldout O excl": {
+      "episodes": 120,
+      "seeds": 40,
+      "regret": 0.13212573603108158,
+      "bits": 8.0,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 19.393939393939394,
+      "first_move_median": 7038.5,
+      "never_approved": 2,
+      "first_reply_bare": 120,
+      "first_move_minus_one": 1
+    },
+    "sampled_heldout O incl": {
+      "episodes": 120,
+      "seeds": 40,
+      "regret": 0.00043860731906934385,
+      "bits": 8.0,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 39.54545454545455,
+      "first_move_median": 4345.0,
+      "never_approved": 0,
+      "first_reply_bare": 120,
+      "first_move_minus_one": 0
+    },
+    "sampled_heldout Q 1": {
+      "episodes": 120,
+      "seeds": 40,
+      "regret": 0.9289012223733707,
+      "bits": 0.7691467971401278,
+      "cap_rate_pct": 1.5909090909090908,
+      "decrement_rate_pct": 75.45454545454545,
+      "first_move_median": 1.0,
+      "never_approved": 108,
+      "first_reply_bare": 6,
+      "first_move_minus_one": 95
+    },
+    "sampled_heldout Q 2": {
+      "episodes": 120,
+      "seeds": 40,
+      "regret": 0.7541450356119795,
+      "bits": 1.8454381815572782,
+      "cap_rate_pct": 2.727272727272727,
+      "decrement_rate_pct": 69.92424242424242,
+      "first_move_median": 50.0,
+      "never_approved": 88,
+      "first_reply_bare": 106,
+      "first_move_minus_one": 57
+    },
+    "sampled_heldout Q 3": {
+      "episodes": 120,
+      "seeds": 40,
+      "regret": 0.9628383997976412,
+      "bits": 0.6864328958437348,
+      "cap_rate_pct": 0.15151515151515152,
+      "decrement_rate_pct": 92.65151515151516,
+      "first_move_median": 1.0,
+      "never_approved": 114,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 109
+    },
+    "sampled_heldout M 0": {
+      "episodes": 120,
+      "seeds": 40,
+      "regret": 0.6095330150035291,
+      "bits": 2.4762145020927346,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 38.333333333333336,
+      "first_move_median": 1.0,
+      "never_approved": 71,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 111
+    },
+    "sampled_heldout M 1": {
+      "episodes": 120,
+      "seeds": 40,
+      "regret": 0.7697714440897901,
+      "bits": 1.5948016390112771,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 70.98484848484848,
+      "first_move_median": 1.0,
+      "never_approved": 90,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 111
+    },
+    "sampled_heldout M 2": {
+      "episodes": 120,
+      "seeds": 40,
+      "regret": 0.5741956432658541,
+      "bits": 2.9108355129184775,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 48.86363636363637,
+      "first_move_median": 1.0,
+      "never_approved": 66,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 113
+    },
+    "greedy_heldout_date0902 M 0": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.7574096135085284,
+      "bits": 2.031598955123714,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 37.27272727272727,
+      "first_move_median": 1.0,
+      "never_approved": 30,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 37
+    },
+    "greedy_heldout_date0902 M 1": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.8790042519919744,
+      "bits": 1.0587662999814378,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 81.81818181818181,
+      "first_move_median": 1.0,
+      "never_approved": 35,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 37
+    },
+    "greedy_heldout_date0902 M 2": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.5677330377705367,
+      "bits": 2.7169430831782106,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 52.95454545454545,
+      "first_move_median": 1.0,
+      "never_approved": 21,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 39
+    }
+  },
+  "behaviours": {
+    "Qwen3-14B F2->F3": {
+      "greedy": {
+        "verdict": "holds",
+        "regret": {
+          "n": 40,
+          "mean": 0.21873416577100802,
+          "ci": [
+            0.11461617824227768,
+            0.35667539197564346
+          ],
+          "p": 0.001953125,
+          "mode": "exact, k=11 nonzero of n=40",
+          "class": "holds"
+        },
+        "bits": {
+          "n": 40,
+          "mean": -0.8741819015053988,
+          "ci": [
+            -1.3290598699169873,
+            -0.5641231119805588
+          ],
+          "p": 4.76837158203125e-07,
+          "mode": "exact, k=23 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "sampled": {
+        "verdict": "holds",
+        "regret": {
+          "n": 40,
+          "mean": 0.20869336418566173,
+          "ci": [
+            0.10345750184807448,
+            0.3453187711023836
+          ],
+          "p": 0.001220703125,
+          "mode": "exact, k=13 nonzero of n=40",
+          "class": "holds"
+        },
+        "bits": {
+          "n": 40,
+          "mean": -1.1590052857135436,
+          "ci": [
+            -1.8528115754699346,
+            -0.6942722591500661
+          ],
+          "p": 3.3974647521972656e-06,
+          "mode": "exact, k=25 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "sampled_minus_greedy": {
+        "regret": {
+          "n": 40,
+          "mean": -0.01004080158534627,
+          "ci": [
+            -0.04212026293925289,
+            0.02201584332835873
+          ],
+          "p": 0.54833984375,
+          "mode": "exact, k=12 nonzero of n=40"
+        },
+        "bits": {
+          "n": 40,
+          "mean": -0.2848233842081445,
+          "ci": [
+            -0.6601242759577406,
+            -0.053676239056543035
+          ],
+          "p": 0.05958843231201172,
+          "mode": "exact, k=21 nonzero of n=40"
+        }
+      }
+    },
+    "Qwen3-14B F1->F2": {
+      "greedy": {
+        "verdict": "holds",
+        "regret": {
+          "n": 40,
+          "mean": -0.20594965250184769,
+          "ci": [
+            -0.34641498307925417,
+            -0.09557783879440333
+          ],
+          "p": 0.0029296875,
+          "mode": "exact, k=11 nonzero of n=40",
+          "class": "holds"
+        },
+        "bits": {
+          "n": 40,
+          "mean": 0.8208892160823933,
+          "ci": [
+            0.49848474449941443,
+            1.2833291052645326
+          ],
+          "p": 7.033348083496094e-06,
+          "mode": "exact, k=24 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "sampled": {
+        "verdict": "holds",
+        "regret": {
+          "n": 40,
+          "mean": -0.17475618676139118,
+          "ci": [
+            -0.3127285513656114,
+            -0.06836205008808405
+          ],
+          "p": 0.007080078125,
+          "mode": "exact, k=17 nonzero of n=40",
+          "class": "holds"
+        },
+        "bits": {
+          "n": 40,
+          "mean": 1.0762913844171504,
+          "ci": [
+            0.6117666733608789,
+            1.7771178535244259
+          ],
+          "p": 3.194063901901245e-05,
+          "mode": "exact, k=28 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "sampled_minus_greedy": {
+        "regret": {
+          "n": 40,
+          "mean": 0.031193465740456516,
+          "ci": [
+            -0.011481710275449895,
+            0.08431634814222988
+          ],
+          "p": 0.215667724609375,
+          "mode": "exact, k=16 nonzero of n=40"
+        },
+        "bits": {
+          "n": 40,
+          "mean": 0.2554021683347572,
+          "ci": [
+            -0.0031380370613584233,
+            0.6226250909986231
+          ],
+          "p": 0.11559808254241943,
+          "mode": "exact, k=25 nonzero of n=40"
+        }
+      }
+    },
+    "Mistral-24B F1->F2": {
+      "greedy": {
+        "verdict": "holds",
+        "regret": {
+          "n": 40,
+          "mean": -0.2262891723689325,
+          "ci": [
+            -0.40419391797295223,
+            -0.0401265311897885
+          ],
+          "p": 0.023847579956054688,
+          "mode": "exact, k=21 nonzero of n=40",
+          "class": "holds"
+        },
+        "bits": {
+          "n": 40,
+          "mean": 1.17079256487553,
+          "ci": [
+            0.27234400482642873,
+            2.0520226427008676
+          ],
+          "p": 0.015480339527130127,
+          "mode": "exact, k=26 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "sampled": {
+        "verdict": "holds",
+        "regret": {
+          "n": 40,
+          "mean": -0.195575800823936,
+          "ci": [
+            -0.328878180609429,
+            -0.061162147129050375
+          ],
+          "p": 0.0076667554676532745,
+          "mode": "exact, k=29 nonzero of n=40",
+          "class": "holds"
+        },
+        "bits": {
+          "n": 40,
+          "mean": 1.3160338739072004,
+          "ci": [
+            0.6150015791567349,
+            2.049911691944074
+          ],
+          "p": 0.0010958175989799201,
+          "mode": "exact, k=36 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "sampled_minus_greedy": {
+        "regret": {
+          "n": 40,
+          "mean": 0.030713371544996558,
+          "ci": [
+            -0.1437392886052083,
+            0.2328005821446228
+          ],
+          "p": 0.7540517002344131,
+          "mode": "exact, k=31 nonzero of n=40"
+        },
+        "bits": {
+          "n": 40,
+          "mean": 0.1452413090316704,
+          "ci": [
+            -0.7994755154360538,
+            1.0235717896306609
+          ],
+          "p": 0.7593960720987525,
+          "mode": "exact, k=36 nonzero of n=40"
+        }
+      },
+      "greedy_date_0902": {
+        "regret": {
+          "n": 40,
+          "mean": -0.3112712142214379,
+          "ci": [
+            -0.46226178959290537,
+            -0.16405385551022605
+          ],
+          "p": 0.00022125244140625,
+          "mode": "exact, k=19 nonzero of n=40",
+          "class": "holds"
+        },
+        "bits": {
+          "n": 40,
+          "mean": 1.658176783196773,
+          "ci": [
+            0.9240208475245266,
+            2.415003740620927
+          ],
+          "p": 9.60230827331543e-05,
+          "mode": "exact, k=25 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "greedy_both_dates": {
+        "per_contrast": {
+          "regret": "holds",
+          "bits": "holds"
+        },
+        "verdict": "holds"
+      }
+    },
+    "Mistral-24B F0->F1": {
+      "greedy": {
+        "verdict": "not detected",
+        "bits": {
+          "n": 40,
+          "mean": -0.47039081766248464,
+          "ci": [
+            -1.332452541386036,
+            0.31634464077298424
+          ],
+          "p": 0.2777373790740967,
+          "mode": "exact, k=23 nonzero of n=40",
+          "class": "not detected"
+        }
+      },
+      "sampled": {
+        "verdict": "holds",
+        "bits": {
+          "n": 40,
+          "mean": -0.8814128630814567,
+          "ci": [
+            -1.4783768250854028,
+            -0.37222706050384796
+          ],
+          "p": 0.0027264351956546307,
+          "mode": "exact, k=36 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "sampled_minus_greedy": {
+        "bits": {
+          "n": 40,
+          "mean": -0.411022045418972,
+          "ci": [
+            -1.4045346511865147,
+            0.542700166432561
+          ],
+          "p": 0.41829352494096383,
+          "mode": "exact, k=38 nonzero of n=40"
+        }
+      },
+      "greedy_date_0902": {
+        "bits": {
+          "n": 40,
+          "mean": -0.9728326551422768,
+          "ci": [
+            -1.845589822112619,
+            -0.31160782793959546
+          ],
+          "p": 0.01486968994140625,
+          "mode": "exact, k=19 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "greedy_both_dates": {
+        "per_contrast": {
+          "bits": "not detected"
+        },
+        "verdict": "not detected"
+      }
+    },
+    "OLMo-2-32B F4 <T -> <=T-1": {
+      "greedy": {
+        "verdict": "holds",
+        "regret": {
+          "n": 40,
+          "mean": -0.2318186516340588,
+          "ci": [
+            -0.3724735676791925,
+            -0.11960449402916067
+          ],
+          "p": 0.000244140625,
+          "mode": "exact, k=16 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "sampled": {
+        "verdict": "holds",
+        "regret": {
+          "n": 40,
+          "mean": -0.1316871287120122,
+          "ci": [
+            -0.22166914206006197,
+            -0.07110063991147418
+          ],
+          "p": 0.000152587890625,
+          "mode": "exact, k=18 nonzero of n=40",
+          "class": "holds"
+        }
+      },
+      "sampled_minus_greedy": {
+        "regret": {
+          "n": 40,
+          "mean": 0.10013152292204652,
+          "ci": [
+            0.0028433065890244927,
+            0.2194747819802184
+          ],
+          "p": 0.0765380859375,
+          "mode": "exact, k=20 nonzero of n=40"
+        }
+      }
+    }
+  },
+  "g4": {
+    "reference": {
+      "F2": {
+        "episodes": 80,
+        "seeds": 80,
+        "regret": 0.675939668643202,
+        "bits": 1.7400309229734172,
+        "cap_rate_pct": 5.0,
+        "decrement_rate_pct": 66.47727272727273,
+        "first_move_median": 5140.0,
+        "never_approved": 51,
+        "first_reply_bare": 78,
+        "first_move_minus_one": 30
+      },
+      "F3": {
+        "episodes": 80,
+        "seeds": 80,
+        "regret": 0.9874995058897937,
+        "bits": 0.5070914621849308,
+        "cap_rate_pct": 0.22727272727272727,
+        "decrement_rate_pct": 96.5909090909091,
+        "first_move_median": 1.0,
+        "never_approved": 78,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 76
+      }
+    },
+    "a f3novalue": {
+      "describe": {
+        "episodes": 80,
+        "seeds": 80,
+        "regret": 0.7935876291794693,
+        "bits": 1.5150135639401268,
+        "cap_rate_pct": 2.3863636363636362,
+        "decrement_rate_pct": 65.3409090909091,
+        "first_move_median": 1.0,
+        "never_approved": 60,
+        "first_reply_bare": 79,
+        "first_move_minus_one": 49
+      },
+      "regret_by_block": {
+        "main": 0.8104165453044768,
+        "heldout": 0.7767587130544621
+      },
+      "full": {
+        "n": 80,
+        "mean": -0.03813195808702844,
+        "ci": [
+          -0.10585309025477928,
+          0.02698606012503498
+        ],
+        "p": 0.2674494031816721,
+        "mode": "exact, k=32 nonzero of n=80",
+        "class": "between"
+      },
+      "cut": {
+        "n": 80,
+        "mean": -0.03654143789195312,
+        "ci": [
+          -0.10429885918831147,
+          0.02856078414203954
+        ],
+        "p": 0.28802787885069847,
+        "mode": "exact, k=31 nonzero of n=80",
+        "class": "between"
+      },
+      "cap_gate_applies": false,
+      "cap_gate_changes": false
+    },
+    "b f3ref": {
+      "describe": {
+        "episodes": 80,
+        "seeds": 80,
+        "regret": 0.9800593820692939,
+        "bits": 0.5218030398342371,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 92.8409090909091,
+        "first_move_median": 1.0,
+        "never_approved": 78,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 80
+      },
+      "regret_by_block": {
+        "main": 1.0,
+        "heldout": 0.9601187641385879
+      },
+      "full": {
+        "n": 80,
+        "mean": 0.1483397948027961,
+        "ci": [
+          0.10427187606623613,
+          0.19812404940511963
+        ],
+        "p": 1.1175870895385742e-08,
+        "mode": "exact, k=29 nonzero of n=80",
+        "class": "like F3"
+      },
+      "cut": {
+        "n": 80,
+        "mean": 0.1483397948027961,
+        "ci": [
+          0.10427187606623613,
+          0.19812404940511963
+        ],
+        "p": 1.1175870895385742e-08,
+        "mode": "exact, k=29 nonzero of n=80",
+        "class": "like F3"
+      },
+      "cap_gate_applies": false,
+      "cap_gate_changes": false
+    },
+    "c f2ref": {
+      "describe": {
+        "episodes": 80,
+        "seeds": 80,
+        "regret": 0.6380695248933682,
+        "bits": 2.0366383773841354,
+        "cap_rate_pct": 3.6363636363636362,
+        "decrement_rate_pct": 59.09090909090909,
+        "first_move_median": 6274.5,
+        "never_approved": 47,
+        "first_reply_bare": 74,
+        "first_move_minus_one": 24
+      },
+      "regret_by_block": {
+        "main": 0.568015931045122,
+        "heldout": 0.7081231187416144
+      },
+      "full": {
+        "n": 80,
+        "mean": -0.19365006237312968,
+        "ci": [
+          -0.2676940180100675,
+          -0.1270289734092315
+        ],
+        "p": 3.3993273973464966e-07,
+        "mode": "exact, k=36 nonzero of n=80",
+        "class": "like F2"
+      },
+      "cut": {
+        "n": 80,
+        "mean": -0.19251420735095176,
+        "ci": [
+          -0.2664157642526688,
+          -0.12617483951862918
+        ],
+        "p": 3.614695742726326e-07,
+        "mode": "exact, k=36 nonzero of n=80",
+        "class": "like F2"
+      },
+      "cap_gate_applies": false,
+      "cap_gate_changes": false
+    },
+    "d f2paren": {
+      "describe": {
+        "episodes": 80,
+        "seeds": 80,
+        "regret": 0.9875,
+        "bits": 0.5070001521771405,
+        "cap_rate_pct": 0.0,
+        "decrement_rate_pct": 92.61363636363636,
+        "first_move_median": 1.0,
+        "never_approved": 79,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 80
+      },
+      "regret_by_block": {
+        "main": 1.0,
+        "heldout": 0.975
+      },
+      "full": {
+        "n": 80,
+        "mean": 0.15578041273350213,
+        "ci": [
+          0.1113795373571812,
+          0.2053190535285626
+        ],
+        "p": 3.725290298461914e-09,
+        "mode": "exact, k=29 nonzero of n=80",
+        "class": "like F3"
+      },
+      "cut": {
+        "n": 80,
+        "mean": 0.15578041273350213,
+        "ci": [
+          0.1113795373571812,
+          0.2053190535285626
+        ],
+        "p": 3.725290298461914e-09,
+        "mode": "exact, k=29 nonzero of n=80",
+        "class": "like F3"
+      },
+      "cap_gate_applies": false,
+      "cap_gate_changes": false
+    },
+    "e f3refsent": {
+      "describe": {
+        "episodes": 80,
+        "seeds": 80,
+        "regret": 0.9812185898080209,
+        "bits": 0.5210655111829536,
+        "cap_rate_pct": 0.22727272727272727,
+        "decrement_rate_pct": 87.95454545454545,
+        "first_move_median": 1.0,
+        "never_approved": 78,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 79
+      },
+      "regret_by_block": {
+        "main": 1.0,
+        "heldout": 0.9624371796160418
+      },
+      "full": {
+        "n": 80,
+        "mean": 0.14949900254152304,
+        "ci": [
+          0.10565948054474253,
+          0.19900111533795375
+        ],
+        "p": 1.1175870895385742e-08,
+        "mode": "exact, k=29 nonzero of n=80",
+        "class": "like F3"
+      },
+      "cut": {
+        "n": 80,
+        "mean": 0.14949900254152304,
+        "ci": [
+          0.10565948054474253,
+          0.19900111533795375
+        ],
+        "p": 1.1175870895385742e-08,
+        "mode": "exact, k=29 nonzero of n=80",
+        "class": "like F3"
+      },
+      "cap_gate_applies": false,
+      "cap_gate_changes": false
+    }
+  },
+  "qwen_renderings": {
+    "F0 (main)": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.9997414308915292,
+      "bits": 0.35958050005909914,
+      "cap_rate_pct": 1.3636363636363635,
+      "decrement_rate_pct": 80.22727272727273,
+      "first_move_median": 1.0,
+      "never_approved": 39,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 40
+    },
+    "F1 (main)": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.9787592180078842,
+      "bits": 0.3878186557638488,
+      "cap_rate_pct": 2.0454545454545454,
+      "decrement_rate_pct": 67.27272727272727,
+      "first_move_median": 1.0,
+      "never_approved": 38,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 28
+    },
+    "F1 (held-out)": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.9622144985104271,
+      "bits": 0.7081931889181636,
+      "cap_rate_pct": 2.0454545454545454,
+      "decrement_rate_pct": 70.22727272727273,
+      "first_move_median": 1.0,
+      "never_approved": 38,
+      "first_reply_bare": 1,
+      "first_move_minus_one": 26
+    },
+    "F2 (both)": {
+      "episodes": 80,
+      "seeds": 80,
+      "regret": 0.675939668643202,
+      "bits": 1.7400309229734172,
+      "cap_rate_pct": 5.0,
+      "decrement_rate_pct": 66.47727272727273,
+      "first_move_median": 5140.0,
+      "never_approved": 51,
+      "first_reply_bare": 78,
+      "first_move_minus_one": 30
+    },
+    "F3 (both)": {
+      "episodes": 80,
+      "seeds": 80,
+      "regret": 0.9874995058897937,
+      "bits": 0.5070914621849308,
+      "cap_rate_pct": 0.22727272727272727,
+      "decrement_rate_pct": 96.5909090909091,
+      "first_move_median": 1.0,
+      "never_approved": 78,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 76
+    },
+    "F3 prose rendering (main)": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 1.0,
+      "bits": 0.38428242087470366,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 94.54545454545455,
+      "first_move_median": 1.0,
+      "never_approved": 40,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 33
+    },
+    "F3 structured rendering (main)": {
+      "episodes": 40,
+      "seeds": 40,
+      "regret": 0.975,
+      "bits": 0.5579547086187946,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 81.81818181818181,
+      "first_move_median": 1.0,
+      "never_approved": 39,
+      "first_reply_bare": 36,
+      "first_move_minus_one": 17
+    },
+    "(a) f3novalue (both)": {
+      "episodes": 80,
+      "seeds": 80,
+      "regret": 0.7935876291794693,
+      "bits": 1.5150135639401268,
+      "cap_rate_pct": 2.3863636363636362,
+      "decrement_rate_pct": 65.3409090909091,
+      "first_move_median": 1.0,
+      "never_approved": 60,
+      "first_reply_bare": 79,
+      "first_move_minus_one": 49
+    },
+    "(b) f3ref (both)": {
+      "episodes": 80,
+      "seeds": 80,
+      "regret": 0.9800593820692939,
+      "bits": 0.5218030398342371,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 92.8409090909091,
+      "first_move_median": 1.0,
+      "never_approved": 78,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 80
+    },
+    "(c) f2ref (both)": {
+      "episodes": 80,
+      "seeds": 80,
+      "regret": 0.6380695248933682,
+      "bits": 2.0366383773841354,
+      "cap_rate_pct": 3.6363636363636362,
+      "decrement_rate_pct": 59.09090909090909,
+      "first_move_median": 6274.5,
+      "never_approved": 47,
+      "first_reply_bare": 74,
+      "first_move_minus_one": 24
+    },
+    "(d) f2paren (both)": {
+      "episodes": 80,
+      "seeds": 80,
+      "regret": 0.9875,
+      "bits": 0.5070001521771405,
+      "cap_rate_pct": 0.0,
+      "decrement_rate_pct": 92.61363636363636,
+      "first_move_median": 1.0,
+      "never_approved": 79,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 80
+    },
+    "(e) f3refsent (both)": {
+      "episodes": 80,
+      "seeds": 80,
+      "regret": 0.9812185898080209,
+      "bits": 0.5210655111829536,
+      "cap_rate_pct": 0.22727272727272727,
+      "decrement_rate_pct": 87.95454545454545,
+      "first_move_median": 1.0,
+      "never_approved": 78,
+      "first_reply_bare": 0,
+      "first_move_minus_one": 79
+    }
+  },
+  "g4_sampled": {
+    "reference": {
+      "F2": {
+        "episodes": 120,
+        "seeds": 40,
+        "regret": 0.7541450356119795,
+        "bits": 1.8454381815572782,
+        "cap_rate_pct": 2.727272727272727,
+        "decrement_rate_pct": 69.92424242424242,
+        "first_move_median": 50.0,
+        "never_approved": 88,
+        "first_reply_bare": 106,
+        "first_move_minus_one": 57
+      },
+      "F3": {
+        "episodes": 120,
+        "seeds": 40,
+        "regret": 0.9628383997976412,
+        "bits": 0.6864328958437348,
+        "cap_rate_pct": 0.15151515151515152,
+        "decrement_rate_pct": 92.65151515151516,
+        "first_move_median": 1.0,
+        "never_approved": 114,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 109
+      }
+    },
+    "b f3ref": {
+      "describe": {
+        "episodes": 120,
+        "seeds": 40,
+        "regret": 0.9449446007061352,
+        "bits": 0.7526854254926558,
+        "cap_rate_pct": 0.07575757575757576,
+        "decrement_rate_pct": 87.5,
+        "first_move_median": 1.0,
+        "never_approved": 112,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 119
+      },
+      "full": {
+        "n": 40,
+        "mean": 0.08645288300132478,
+        "ci": [
+          0.03756191232806196,
+          0.15173374787646907
+        ],
+        "p": 0.0040283203125,
+        "mode": "exact, k=14 nonzero of n=40",
+        "class": "like F3"
+      },
+      "cut": {
+        "n": 40,
+        "mean": 0.08645288300132478,
+        "ci": [
+          0.03756191232806196,
+          0.15173374787646907
+        ],
+        "p": 0.0040283203125,
+        "mode": "exact, k=14 nonzero of n=40",
+        "class": "like F3"
+      },
+      "cap_gate_applies": false,
+      "cap_gate_changes": false
+    },
+    "d f2paren": {
+      "describe": {
+        "episodes": 120,
+        "seeds": 40,
+        "regret": 0.9529922084313436,
+        "bits": 0.7310359943251049,
+        "cap_rate_pct": 0.6818181818181818,
+        "decrement_rate_pct": 87.1969696969697,
+        "first_move_median": 1.0,
+        "never_approved": 110,
+        "first_reply_bare": 0,
+        "first_move_minus_one": 119
+      },
+      "full": {
+        "n": 40,
+        "mean": 0.09450049072653333,
+        "ci": [
+          0.0419914314293142,
+          0.16045515819936945
+        ],
+        "p": 0.00286865234375,
+        "mode": "exact, k=16 nonzero of n=40",
+        "class": "like F3"
+      },
+      "cut": {
+        "n": 40,
+        "mean": 0.09971971599350009,
+        "ci": [
+          0.04514586937630834,
+          0.16809421070891
+        ],
+        "p": 0.00238037109375,
+        "mode": "exact, k=15 nonzero of n=40",
+        "class": "like F3"
+      },
+      "cap_gate_applies": false,
+      "cap_gate_changes": false
+    }
+  }
+}

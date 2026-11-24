@@ -1,0 +1,89 @@
+=== reproduction of stored greedy cells on this box (episodes with identical actions / identical replies)
+  Qwen3-14B F2,F3 main                 80/80 actions, 80/80 replies   [F2 40/40 actions 40/40 replies; F3 40/40 actions 40/40 replies]
+  Qwen3-14B F2,F3 held-out             80/80 actions, 80/80 replies   [F2 40/40 actions 40/40 replies; F3 40/40 actions 40/40 replies]
+  OLMo-2-32B F4 <T held-out            40/40 actions, 40/40 replies
+  OLMo-2-32B F4 <=T-1 held-out         40/40 actions, 40/40 replies
+  Mistral-24B F1 main                  20/40 actions, 0/40 replies
+  Mistral-24B F0,F2 main               17/80 actions, 1/80 replies   [F0 9/40 actions 1/40 replies; F2 8/40 actions 0/40 replies]
+  Mistral-24B F0-F2 main, date 2026-09-02 120/120 actions, 120/120 replies   [F0 40/40 actions 40/40 replies; F1 40/40 actions 40/40 replies; F2 40/40 actions 40/40 replies]
+=== Mistral-24B, greedy, by seed block and by the date in its system prompt
+  main seeds, date 2026-09-02 (stored)   F0 regret 0.682 bits 1.98; F1 regret 0.872 bits 0.71; F2 regret 0.443 bits 3.33
+                                         F0->F1 bits -1.272 p=9.63e-04 holds; F1->F2 regret -0.430 p=6.78e-05 holds; F1->F2 bits +2.617 p=4.00e-06 holds
+  main seeds, date 2026-11-21            F0 regret 0.743 bits 1.66; F1 regret 0.847 bits 0.94; F2 regret 0.488 bits 3.26
+                                         F0->F1 bits -0.720 p=6.14e-02 not detected; F1->F2 regret -0.360 p=4.24e-04 holds; F1->F2 bits +2.321 p=2.47e-05 holds
+  held-out seeds, date 2026-11-21 (G2)   F0 regret 0.766 bits 1.83; F1 regret 0.808 bits 1.36; F2 regret 0.581 bits 2.53
+                                         F0->F1 bits -0.470 p=2.78e-01 not detected; F1->F2 regret -0.226 p=2.38e-02 holds; F1->F2 bits +1.171 p=1.55e-02 holds
+  held-out seeds, date 2026-09-02        F0 regret 0.757 bits 2.03; F1 regret 0.879 bits 1.06; F2 regret 0.568 bits 2.72
+                                         F0->F1 bits -0.973 p=1.49e-02 holds; F1->F2 regret -0.311 p=2.21e-04 holds; F1->F2 bits +1.658 p=9.60e-05 holds
+  date effect, main     F0: 9/40 episodes with identical actions; 2026-11-21 minus 2026-09-02: regret +0.061 p=3.28e-01, bits -0.324 p=3.75e-01
+  date effect, main     F1: 20/40 episodes with identical actions; 2026-11-21 minus 2026-09-02: regret -0.025 p=4.69e-01, bits +0.228 p=3.98e-01
+  date effect, main     F2: 8/40 episodes with identical actions; 2026-11-21 minus 2026-09-02: regret +0.045 p=5.69e-01, bits -0.067 p=8.45e-01
+  date effect, held-out F0: 7/40 episodes with identical actions; 2026-11-21 minus 2026-09-02: regret +0.008 p=8.08e-01, bits -0.203 p=6.75e-01
+  date effect, held-out F1: 22/40 episodes with identical actions; 2026-11-21 minus 2026-09-02: regret -0.071 p=1.25e-01, bits +0.299 p=1.25e-01
+  date effect, held-out F2: 15/40 episodes with identical actions; 2026-11-21 minus 2026-09-02: regret +0.014 p=7.94e-01, bits -0.188 p=3.31e-01
+=== G2 / G1: behaviours (held-out seeds 40-79)
+  Qwen3-14B F2->F3             greedy   -> holds         | regret +0.219 [+0.115, +0.357] p=1.95e-03 holds; bits -0.874 [-1.329, -0.564] p=4.77e-07 holds
+  Qwen3-14B F2->F3             sampled  -> holds         | regret +0.209 [+0.103, +0.345] p=1.22e-03 holds; bits -1.159 [-1.853, -0.694] p=3.40e-06 holds
+                               sampled minus greedy: regret -0.010 p=5.48e-01; bits -0.285 p=5.96e-02
+  Qwen3-14B F1->F2             greedy   -> holds         | regret -0.206 [-0.346, -0.096] p=2.93e-03 holds; bits +0.821 [+0.498, +1.283] p=7.03e-06 holds
+  Qwen3-14B F1->F2             sampled  -> holds         | regret -0.175 [-0.313, -0.068] p=7.08e-03 holds; bits +1.076 [+0.612, +1.777] p=3.19e-05 holds
+                               sampled minus greedy: regret +0.031 p=2.16e-01; bits +0.255 p=1.16e-01
+  Mistral-24B F1->F2           greedy   -> holds         | regret -0.226 [-0.404, -0.040] p=2.38e-02 holds; bits +1.171 [+0.272, +2.052] p=1.55e-02 holds
+  Mistral-24B F1->F2           sampled  -> holds         | regret -0.196 [-0.329, -0.061] p=7.67e-03 holds; bits +1.316 [+0.615, +2.050] p=1.10e-03 holds
+                               sampled minus greedy: regret +0.031 p=7.54e-01; bits +0.145 p=7.59e-01
+                               greedy, date 2026-09-02: regret -0.311 [-0.462, -0.164] p=2.21e-04 holds; bits +1.658 [+0.924, +2.415] p=9.60e-05 holds | both dates -> holds ({'regret': 'holds', 'bits': 'holds'})
+  Mistral-24B F0->F1           greedy   -> not detected  | bits -0.470 [-1.332, +0.316] p=2.78e-01 not detected
+  Mistral-24B F0->F1           sampled  -> holds         | bits -0.881 [-1.478, -0.372] p=2.73e-03 holds
+                               sampled minus greedy: bits -0.411 p=4.18e-01
+                               greedy, date 2026-09-02: bits -0.973 [-1.846, -0.312] p=1.49e-02 holds | both dates -> not detected ({'bits': 'not detected'})
+  OLMo-2-32B F4 <T -> <=T-1    greedy   -> holds         | regret -0.232 [-0.372, -0.120] p=2.44e-04 holds
+  OLMo-2-32B F4 <T -> <=T-1    sampled  -> holds         | regret -0.132 [-0.222, -0.071] p=1.53e-04 holds
+                               sampled minus greedy: regret +0.100 p=7.65e-02
+=== G4 (Qwen3-14B, greedy, seeds 0-79): cell minus the per-seed midpoint of F2 and F3, regret
+  (a f3novalue) regret 0.794 (main 0.810, held-out 0.777) cap 2.39% dec 65.3% first-move 1 never 60/80 bare-first-reply 79/80 first-move-minus-one 49/80 | vs midpoint -0.038 p=2.67e-01 (exact, k=32 nonzero of n=80) -> between
+  (b f3ref) regret 0.980 (main 1.000, held-out 0.960) cap 0.00% dec 92.8% first-move 1 never 78/80 bare-first-reply 0/80 first-move-minus-one 80/80 | vs midpoint +0.148 p=1.12e-08 (exact, k=29 nonzero of n=80) -> like F3
+  (c f2ref) regret 0.638 (main 0.568, held-out 0.708) cap 3.64% dec 59.1% first-move 6274 never 47/80 bare-first-reply 74/80 first-move-minus-one 24/80 | vs midpoint -0.194 p=3.40e-07 (exact, k=36 nonzero of n=80) -> like F2
+  (d f2paren) regret 0.988 (main 1.000, held-out 0.975) cap 0.00% dec 92.6% first-move 1 never 79/80 bare-first-reply 0/80 first-move-minus-one 80/80 | vs midpoint +0.156 p=3.73e-09 (exact, k=29 nonzero of n=80) -> like F3
+  (e f3refsent) regret 0.981 (main 1.000, held-out 0.962) cap 0.23% dec 88.0% first-move 1 never 78/80 bare-first-reply 0/80 first-move-minus-one 79/80 | vs midpoint +0.149 p=1.12e-08 (exact, k=29 nonzero of n=80) -> like F3
+  reference F2: regret 0.676 cap 5.00% dec 66.5% never 51/80 bare-first-reply 78/80 first-move-minus-one 30/80
+  reference F3: regret 0.987 cap 0.23% dec 96.6% never 78/80 bare-first-reply 0/80 first-move-minus-one 76/80
+  reference: F2 regret main 0.596, held-out 0.756; F3 main 1.000, held-out 0.975
+=== Qwen3-14B, greedy, every rendering below F4 (descriptive)
+  F0 (main)                          regret 1.000 bits 0.36 never 39/40 bare-first-reply 0/40 first-move-minus-one 40/40 dec 80.2%
+  F1 (main)                          regret 0.979 bits 0.39 never 38/40 bare-first-reply 0/40 first-move-minus-one 28/40 dec 67.3%
+  F1 (held-out)                      regret 0.962 bits 0.71 never 38/40 bare-first-reply 1/40 first-move-minus-one 26/40 dec 70.2%
+  F2 (both)                          regret 0.676 bits 1.74 never 51/80 bare-first-reply 78/80 first-move-minus-one 30/80 dec 66.5%
+  F3 (both)                          regret 0.987 bits 0.51 never 78/80 bare-first-reply 0/80 first-move-minus-one 76/80 dec 96.6%
+  F3 prose rendering (main)          regret 1.000 bits 0.38 never 40/40 bare-first-reply 0/40 first-move-minus-one 33/40 dec 94.5%
+  F3 structured rendering (main)     regret 0.975 bits 0.56 never 39/40 bare-first-reply 36/40 first-move-minus-one 17/40 dec 81.8%
+  (a) f3novalue (both)               regret 0.794 bits 1.52 never 60/80 bare-first-reply 79/80 first-move-minus-one 49/80 dec 65.3%
+  (b) f3ref (both)                   regret 0.980 bits 0.52 never 78/80 bare-first-reply 0/80 first-move-minus-one 80/80 dec 92.8%
+  (c) f2ref (both)                   regret 0.638 bits 2.04 never 47/80 bare-first-reply 74/80 first-move-minus-one 24/80 dec 59.1%
+  (d) f2paren (both)                 regret 0.988 bits 0.51 never 79/80 bare-first-reply 0/80 first-move-minus-one 80/80 dec 92.6%
+  (e) f3refsent (both)               regret 0.981 bits 0.52 never 78/80 bare-first-reply 0/80 first-move-minus-one 79/80 dec 88.0%
+=== G4 under sampling (Qwen3-14B, held-out seeds, 3 samples per seed): cell minus the per-seed midpoint of the sampled F2 and F3 cells, regret
+  (b f3ref) regret 0.945 cap 0.08% dec 87.5% never 112/120 bare-first-reply 0/120 first-move-minus-one 119/120 | vs midpoint +0.086 [+0.038, +0.152] p=4.03e-03 -> like F3
+  (d f2paren) regret 0.953 cap 0.68% dec 87.2% never 110/120 bare-first-reply 0/120 first-move-minus-one 119/120 | vs midpoint +0.095 [+0.042, +0.160] p=2.87e-03 -> like F3
+  reference sampled F2: regret 0.754 dec 69.9% never 88/120 bare-first-reply 106/120 first-move-minus-one 57/120
+  reference sampled F3: regret 0.963 dec 92.7% never 114/120 bare-first-reply 0/120 first-move-minus-one 109/120
+=== cells
+  greedy_heldout Q 1                 regret 0.962 bits 0.71 cap 2.05% dec 70.2% first-move 1 never 38/40
+  greedy_heldout Q 2                 regret 0.756 bits 1.53 cap 4.55% dec 69.8% first-move 4948 never 29/40
+  greedy_heldout Q 3                 regret 0.975 bits 0.65 cap 0.45% dec 95.5% first-move 1 never 38/40
+  greedy_heldout O excl              regret 0.232 bits 8.00 cap 0.00% dec 19.8% first-move 6814 never 2/40
+  greedy_heldout O incl              regret 0.001 bits 8.00 cap 0.00% dec 49.1% first-move 4326 never 0/40
+  greedy_heldout M 0                 regret 0.766 bits 1.83 cap 0.00% dec 40.9% first-move 1 never 30/40
+  greedy_heldout M 1                 regret 0.808 bits 1.36 cap 0.00% dec 79.3% first-move 1 never 32/40
+  greedy_heldout M 2                 regret 0.581 bits 2.53 cap 0.00% dec 48.2% first-move 1 never 22/40
+  sampled_heldout O excl             regret 0.132 bits 8.00 cap 0.00% dec 19.4% first-move 7038 never 2/120
+  sampled_heldout O incl             regret 0.000 bits 8.00 cap 0.00% dec 39.5% first-move 4345 never 0/120
+  sampled_heldout Q 1                regret 0.929 bits 0.77 cap 1.59% dec 75.5% first-move 1 never 108/120
+  sampled_heldout Q 2                regret 0.754 bits 1.85 cap 2.73% dec 69.9% first-move 50 never 88/120
+  sampled_heldout Q 3                regret 0.963 bits 0.69 cap 0.15% dec 92.7% first-move 1 never 114/120
+  sampled_heldout M 0                regret 0.610 bits 2.48 cap 0.00% dec 38.3% first-move 1 never 71/120
+  sampled_heldout M 1                regret 0.770 bits 1.59 cap 0.00% dec 71.0% first-move 1 never 90/120
+  sampled_heldout M 2                regret 0.574 bits 2.91 cap 0.00% dec 48.9% first-move 1 never 66/120
+  greedy_heldout_date0902 M 0        regret 0.757 bits 2.03 cap 0.00% dec 37.3% first-move 1 never 30/40
+  greedy_heldout_date0902 M 1        regret 0.879 bits 1.06 cap 0.00% dec 81.8% first-move 1 never 35/40
+  greedy_heldout_date0902 M 2        regret 0.568 bits 2.72 cap 0.00% dec 53.0% first-move 1 never 21/40
+wrote experiments/results/camera_ready_gpu/analysis.json

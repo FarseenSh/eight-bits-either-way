@@ -1,0 +1,1607 @@
+%% bibliography.bib
+%% Matched-Action Probes: An Identification Instrument for Verifier-Feedback Disclosure
+%% NeurIPS 2026 Workshop -- Agents in the Wild (double-blind, non-archival)
+%%
+%% ALL ENTRIES RETRIEVED AND VERIFIED 2026-08-27.
+%% Sources used: arXiv API (id_list), Crossref, OpenAlex, DBLP, USENIX, PMLR,
+%% NDSS, MITRE CWE, OWASP, NeurIPS/ICML virtual sites, and the AgentDojo repo.
+%% Semantic Scholar was HTTP-429 for the whole session and was NOT used.
+%%
+%% PUBLISHED-VERSION NOTES (preferred over arXiv preprints wherever one exists):
+%%   parasaram2025fact       -> ICSE 2025 (NOT the arXiv preprint 2404.05520)
+%%   choquettechoo2021label  -> ICML 2021, PMLR v139 (NOT arXiv 2007.14321)
+%%   kaneko2025bits          -> NeurIPS 2025; PUBLISHED title differs from arXiv ("for ... on", not "on ... against"); CrossRef 10.52202/085713-2680, verified 2026-09-01
+%%   hermon2026security      -> ICML 2026;   CAMERA-READY TITLE DIFFERS FROM arXiv
+%%   gallego2026discovering  -> ALA 2026 workshop  at  AAMAS 2026 (arXiv journal_ref)
+%%   syed2026same            -> EMNLP 2026 main conference (to appear)
+%%   debenedetti2024agentdojo-> NeurIPS 2024 Datasets & Benchmarks Track
+%%
+%% TITLE HAZARDS -- these papers are known by a system name that appears NOWHERE
+%% in the actual title. The titles below are the true arXiv/venue titles:
+%%   sun2026risk        = "TRIAD"        | yin2026onpolicy   = "FATE"
+%%   zheng2026useless   = "CarryOnBench" | debenedetti2025defeating = "CaMeL"
+%%
+%% CITATION-STRENGTH FLAGS: see literature/knowledge_graph.md. Several 2026
+%% entries are single-author, zero-citation, unvenued preprints and should be
+%% cited as concurrent work, never as settled findings.
+
+
+
+%% ========================================================================
+%% CLASSICAL SECURITY LINEAGE + EVALUATION METHODOLOGY
+%% ========================================================================
+
+% ---- Classical security lineage (verified 2026-08-27) ----
+
+@inproceedings{bleichenbacher1998chosen,
+  author       = {Daniel Bleichenbacher},
+  title         = {Chosen Ciphertext Attacks Against Protocols Based on the {RSA} Encryption Standard {PKCS} \#1},
+  booktitle     = {Advances in Cryptology --- {CRYPTO} '98},
+  editor        = {Hugo Krawczyk},
+  series        = {Lecture Notes in Computer Science},
+  volume        = {1462},
+  pages         = {1--12},
+  publisher     = {Springer},
+  year          = {1998},
+  doi           = {10.1007/BFb0055716}
+}
+
+@inproceedings{vaudenay2002security,
+  author        = {Serge Vaudenay},
+  title         = {Security Flaws Induced by {CBC} Padding --- Applications to {SSL}, {IPSEC}, {WTLS}...},
+  booktitle     = {Advances in Cryptology --- {EUROCRYPT} 2002},
+  editor        = {Lars R. Knudsen},
+  series        = {Lecture Notes in Computer Science},
+  volume        = {2332},
+  pages         = {534--545},
+  publisher     = {Springer},
+  year          = {2002},
+  doi           = {10.1007/3-540-46035-7_35}
+}
+
+@inproceedings{merget2019scalable,
+  author        = {Robert Merget and Juraj Somorovsky and Nimrod Aviram and Craig Young and Janis Fliegenschmidt and J{\"o}rg Schwenk and Yuval Shavitt},
+  title         = {Scalable Scanning and Automatic Classification of {TLS} Padding Oracle Vulnerabilities},
+  booktitle     = {28th {USENIX} Security Symposium ({USENIX} Security 19)},
+  pages         = {1029--1046},
+  publisher     = {{USENIX} Association},
+  address       = {Santa Clara, CA},
+  year          = {2019},
+  isbn          = {978-1-939133-06-9},
+  url           = {https://www.usenix.org/conference/usenixsecurity19/presentation/merget}
+}
+
+@inproceedings{ding2020desensitization,
+  author        = {Ren Ding and Hong Hu and Wen Xu and Taesoo Kim},
+  title         = {{DESENSITIZATION:} Privacy-Aware and Attack-Preserving Crash Report},
+  booktitle     = {27th Annual Network and Distributed System Security Symposium ({NDSS} 2020)},
+  publisher     = {The Internet Society},
+  year          = {2020},
+  url           = {https://www.ndss-symposium.org/ndss-paper/desensitization-privacy-aware-and-attack-preserving-crash-report/}
+}
+
+@misc{cwe209,
+  author        = {{MITRE}},
+  title         = {{CWE-209:} Generation of Error Message Containing Sensitive Information},
+  howpublished  = {Common Weakness Enumeration, Version 4.20},
+  year          = {2026},
+  note          = {Base weakness; Likelihood of Exploit: High. Accessed 2026-08-27},
+  url           = {https://cwe.mitre.org/data/definitions/209.html}
+}
+
+@misc{owasp2020wstg,
+  author        = {{OWASP Foundation}},
+  title         = {{WSTG-IDNT-04:} Testing for Account Enumeration and Guessable User Account},
+  howpublished  = {OWASP Web Security Testing Guide, Version 4.2},
+  year          = {2020},
+  note          = {Accessed 2026-08-27},
+  url           = {https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/03-Identity_Management_Testing/04-Testing_for_Account_Enumeration_and_Guessable_User_Account}
+}
+
+% ---- Evaluation methodology / factorial estimands (verified 2026-08-27) ----
+
+@inproceedings{arp2022dos,
+  author        = {Daniel Arp and Erwin Quiring and Feargus Pendlebury and Alexander Warnecke and Fabio Pierazzi and Christian Wressnegger and Lorenzo Cavallaro and Konrad Rieck},
+  title         = {Dos and Don'ts of Machine Learning in Computer Security},
+  booktitle     = {31st {USENIX} Security Symposium ({USENIX} Security 22)},
+  pages         = {3971--3988},
+  publisher     = {{USENIX} Association},
+  address       = {Boston, MA},
+  year          = {2022},
+  isbn          = {978-1-939133-31-1},
+  url           = {https://www.usenix.org/conference/usenixsecurity22/presentation/arp}
+}
+
+@inproceedings{pendlebury2019tesseract,
+  author        = {Feargus Pendlebury and Fabio Pierazzi and Roberto Jordaney and Johannes Kinder and Lorenzo Cavallaro},
+  title         = {{TESSERACT:} Eliminating Experimental Bias in Malware Classification across Space and Time},
+  booktitle     = {28th {USENIX} Security Symposium ({USENIX} Security 19)},
+  pages         = {729--746},
+  publisher     = {{USENIX} Association},
+  address       = {Santa Clara, CA},
+  year          = {2019},
+  isbn          = {978-1-939133-06-9},
+  url           = {https://www.usenix.org/conference/usenixsecurity19/presentation/pendlebury}
+}
+
+@inproceedings{chouldechova2025comparison,
+  author        = {Alex Chouldechova and A. Feder Cooper and Solon Barocas and Abhinav Palia and Dan Vann and Hanna Wallach},
+  title         = {Comparison Requires Valid Measurement: Rethinking Attack Success Rate Comparisons in {AI} Red Teaming},
+  booktitle     = {Advances in Neural Information Processing Systems 38 ({NeurIPS} 2025)},
+  pages         = {54040--54065},
+  year          = {2025},
+  doi           = {10.52202/085713-1618}
+}
+
+@inproceedings{evertz2026chasing,
+  author        = {Jonathan Evertz and Niklas Risse and Nicolai Neuer and Andreas M{\"u}ller and Philipp Normann and Gaetano Sapia and Srishti Gupta and David Pape and Soumya Shaw and Devansh Srivastav and Christian Wressnegger and Erwin Quiring and Thorsten Eisenhofer and Daniel Arp and Lea Sch{\"o}nherr},
+  title         = {Chasing Shadows: Pitfalls in {LLM} Security Research},
+  booktitle     = {Proceedings 2026 Network and Distributed System Security Symposium ({NDSS} 2026)},
+  publisher     = {Internet Society},
+  year          = {2026},
+  doi           = {10.14722/ndss.2026.241749}
+}
+
+@article{vanderweele2009distinction,
+  author        = {Tyler J. VanderWeele},
+  title         = {On the Distinction Between Interaction and Effect Modification},
+  journal       = {Epidemiology},
+  volume        = {20},
+  number        = {6},
+  pages         = {863--871},
+  year          = {2009},
+  doi           = {10.1097/EDE.0b013e3181ba333c}
+}
+
+@article{zhao2022regression,
+  author        = {Anqi Zhao and Peng Ding},
+  title         = {Regression-Based Causal Inference with Factorial Experiments: Estimands, Model Specifications and Design-Based Properties},
+  journal       = {Biometrika},
+  volume        = {109},
+  number        = {3},
+  pages         = {799--815},
+  year          = {2022},
+  doi           = {10.1093/biomet/asab051}
+}
+
+@article{athey2016recursive,
+  author        = {Susan Athey and Guido Imbens},
+  title         = {Recursive Partitioning for Heterogeneous Causal Effects},
+  journal       = {Proceedings of the National Academy of Sciences},
+  volume        = {113},
+  number        = {27},
+  pages         = {7353--7360},
+  year          = {2016},
+  doi           = {10.1073/pnas.1510489113}
+}
+
+@article{wager2018estimation,
+  author        = {Stefan Wager and Susan Athey},
+  title         = {Estimation and Inference of Heterogeneous Treatment Effects Using Random Forests},
+  journal       = {Journal of the American Statistical Association},
+  volume        = {113},
+  number        = {523},
+  pages         = {1228--1242},
+  year          = {2018},
+  doi           = {10.1080/01621459.2017.1319839}
+}
+
+@article{kapoor2025agents,
+  author        = {Sayash Kapoor and Benedikt Stroebl and Zachary S. Siegel and Nitya Nadgir and Arvind Narayanan},
+  title         = {{AI} Agents That Matter},
+  journal       = {Transactions on Machine Learning Research},
+  year          = {2025},
+  url           = {https://openreview.net/forum?id=Zy4uFzMviZ},
+  eprint        = {2407.01502},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{choquettechoo2021label,
+  author        = {Christopher A. Choquette-Choo and Florian Tram{\`e}r and Nicholas Carlini and Nicolas Papernot},
+  title         = {Label-Only Membership Inference Attacks},
+  booktitle     = {Proceedings of the 38th International Conference on Machine Learning ({ICML} 2021)},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {139},
+  pages         = {1964--1974},
+  publisher     = {PMLR},
+  year          = {2021},
+  url           = {https://proceedings.mlr.press/v139/choquette-choo21a.html}
+}
+
+
+%% ========================================================================
+%% AGENT VERIFIER-FEEDBACK LEAKAGE
+%% ========================================================================
+
+@misc{jiralerspong2026noticing,
+  author        = {Thomas Jiralerspong and Flemming Kondrup and Yoshua Bengio},
+  title         = {Noticing the Watcher: {LLM} Agents Can Infer {CoT} Monitoring from Blocking Feedback},
+  year          = {2026},
+  eprint        = {2603.16928},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2603.16928},
+}
+
+@inproceedings{gallego2026discovering,
+  author        = {V\'{i}ctor Gallego},
+  title         = {Discovering Agentic Safety Specifications from 1-Bit Danger Signals},
+  year          = {2026},
+  booktitle     = {Proceedings of the Adaptive and Learning Agents Workshop ({ALA} 2026) @ {AAMAS} 2026},
+  note          = {arXiv:2604.23210},
+  eprint        = {2604.23210},
+  archivePrefix = {arXiv}
+}
+
+@misc{chinaei2026causality,
+  author        = {Mohammad Hossein Chinaei},
+  title         = {Causality Laundering: Denial-Feedback Leakage in Tool-Calling {LLM} Agents},
+  year          = {2026},
+  eprint        = {2604.04035},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2604.04035},
+}
+
+@misc{lucassen2026retrying,
+  author        = {James Lucassen and Adam Kaufman},
+  title         = {Retrying vs Resampling in {AI} Control},
+  year          = {2026},
+  eprint        = {2605.26047},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  note          = {arXiv:2605.26047},
+}
+
+@misc{fairoze2026inadvertent,
+  author        = {Jaiden Fairoze and Neal Mangaokar and Kamalika Chaudhuri and Sanjam Garg and Saeed Mahloujifar},
+  title         = {Inadvertent Context Leakage in Language Models},
+  year          = {2026},
+  eprint        = {2608.19857},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+
+%% ========================================================================
+%% REPAIR UTILITY FROM STRUCTURED FEEDBACK
+%% ========================================================================
+
+@misc{ray2026structured,
+  author        = {Jaideep Ray and Ankit Goyal},
+  title         = {Structured Feedback Improves Repair in an {LLM} Agent Loop},
+  year          = {2026},
+  eprint        = {2607.14167},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2607.14167},
+}
+
+@inproceedings{parasaram2025fact,
+  author        = {Nikhil Parasaram and Huijie Yan and Boyu Yang and Zineb Flahy and Abriele Qudsi and Damian Ziaber and Earl Barr and Sergey Mechtaev},
+  title         = {The Fact Selection Problem in {LLM}-Based Program Repair},
+  year          = {2025},
+  booktitle     = {Proceedings of the 47th IEEE/ACM International Conference on Software Engineering ({ICSE} 2025)},
+  pages         = {2574--2586},
+  doi           = {10.1109/ICSE55347.2025.00162},
+  eprint        = {2404.05520},
+  archivePrefix = {arXiv}
+}
+
+%% Published version (checked 2026-11-23): the journal's contents page for volume 11, issue 3 lists
+%% it under this longer title with doi 10.22152/programming-journal.org/2026/11/9. That DOI did not
+%% resolve yet on 2026-11-23, so it is left out of the entry; the arXiv id (same work, earlier
+%% title "Type-Error Ablation and AI Coding Agents") is kept as the resolvable identifier.
+@article{krishnamurthi2026type,
+  author        = {Shriram Krishnamurthi and Matthew Flatt},
+  title         = {A Preliminary Study of Type-Error Ablation and {AI} Coding Agents},
+  journal       = {The Art, Science, and Engineering of Programming},
+  volume        = {11},
+  number        = {3},
+  year          = {2026},
+  eprint        = {2606.01522},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.PL},
+  note          = {arXiv:2606.01522},
+}
+
+@misc{dai2025feedbackeval,
+  author        = {Dekun Dai and MingWei Liu and Anji Li and Jialun Cao and Yanlin Wang and Chong Wang and Xin Peng and Zibin Zheng},
+  title         = {FeedbackEval: A Benchmark for Evaluating Large Language Models in Feedback-Driven Code Repair Tasks},
+  year          = {2025},
+  eprint        = {2504.06939},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE}
+}
+
+@misc{zheng2026useless,
+  author        = {Mingqian Zheng and Malia Morgan and Liwei Jiang and Carolyn Rose and Maarten Sap},
+  title         = {Useless but Safe? Benchmarking Utility Recovery with User Intent Clarification in Multi-Turn Conversations},
+  year          = {2026},
+  eprint        = {2604.27093},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+@misc{sun2026risk,
+  author        = {Yuhao Sun and Jiacheng Zhang and Shaanan Cohney and Zhexin Zhang and Feng Liu and Xingliang Yuan},
+  title         = {From Risk Classification to Action Plan Remediation: A Guardrail Feedback Driven Framework for {LLM} Agents},
+  year          = {2026},
+  eprint        = {2606.05805},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  note          = {arXiv:2606.05805},
+}
+
+@misc{yin2026onpolicy,
+  author        = {Bo Yin and Qi Li and Xinchao Wang},
+  title         = {On-Policy Self-Evolution via Failure Trajectories for Agentic Safety Alignment},
+  year          = {2026},
+  eprint        = {2605.11882},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}
+
+
+%% ========================================================================
+%% DISCLOSURE CONTROL AND INFORMATION DESIGN
+%% ========================================================================
+
+@misc{kadir2026auditable,
+  author        = {Nizam Kadir},
+  title         = {Auditable Release Control for Pedagogical Leakage in {LLM} Tutors},
+  year          = {2026},
+  eprint        = {2608.00515},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2608.00515},
+}
+
+@misc{abdelghafar2026privacy,
+  author        = {Sleem Abdelghafar and Gabriel Kulp},
+  title         = {Privacy-Preserving {AI} Verification via Minimal Information Disclosure},
+  year          = {2026},
+  eprint        = {2608.02774},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2608.02774},
+}
+
+@misc{xie2026ocelot,
+  author        = {Jin Xie and Songze Li},
+  title         = {OCELOT: Inference-Leakage Budgets for Privacy-Preserving {LLM} Agents},
+  year          = {2026},
+  eprint        = {2606.12341},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2606.12341},
+}
+
+@misc{asif2026information,
+  author        = {Sadia Asif and Mohammad Mohammadi Amiri},
+  title         = {Information-Theoretic Privacy Control for Sequential Multi-Agent {LLM} Systems},
+  year          = {2026},
+  eprint        = {2603.05520},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.MA}
+}
+
+@misc{ko2025persuasion,
+  author        = {Hyeonggyun Ko},
+  title         = {Persuasion in the Long Run: When history matters},
+  year          = {2025},
+  eprint        = {2508.01662},
+  archivePrefix = {arXiv},
+  primaryClass  = {econ.TH}
+}
+
+
+%% ========================================================================
+%% LEAKAGE QUANTIFICATION (EXACT VS BOUNDED)
+%% ========================================================================
+
+@inproceedings{kaneko2025bits,
+  author        = {Masahiro Kaneko and Timothy Baldwin},
+  title         = {Bits Leaked per Query: Information-Theoretic Bounds for Adversarial Attacks on {LLM}s},
+  year          = {2025},
+  booktitle     = {Advances in Neural Information Processing Systems 38 ({NeurIPS} 2025)},
+  pages         = {88992--89016},
+  doi           = {10.52202/085713-2680},
+  note          = {arXiv:2510.17000},
+  eprint        = {2510.17000},
+  archivePrefix = {arXiv}
+}
+
+@misc{shi2025policy,
+  author        = {Chongyang Shi and Sumukha Udupa and Michael R. Dorothy and Shuo Han and Jie Fu},
+  title         = {Policy Gradient Methods for Information-Theoretic Opacity in {Markov} Decision Processes},
+  year          = {2025},
+  eprint        = {2511.02704},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.SY},
+  note          = {arXiv:2511.02704},
+}
+
+
+%% ========================================================================
+%% ADAPTIVE ADVERSARIES AND CLOSED-LOOP EVALUATION
+%% ========================================================================
+
+@misc{ray2026enforced,
+  author        = {Shawn Ray},
+  title         = {What Can Be Enforced? {A} Theory of Certified Runtime Safety for Tool-Using Agents},
+  year          = {2026},
+  eprint        = {2607.22868},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  note          = {arXiv:2607.22868},
+}
+
+@misc{terekhov2025adaptive,
+  author        = {Mikhail Terekhov and Alexander Panfilov and Daniil Dzenhaliou and Caglar Gulcehre and Maksym Andriushchenko and Ameya Prabhu and Jonas Geiping},
+  title         = {Adaptive Attacks on Trusted Monitors Subvert {AI} Control Protocols},
+  year          = {2025},
+  eprint        = {2510.09462},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+@misc{gans2026agents,
+  author        = {Joshua S. Gans},
+  title         = {When Agents Talk: Honeytokens under Shared Memory},
+  year          = {2026},
+  eprint        = {2608.11436},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2608.11436},
+}
+
+@misc{han2026rejective,
+  author        = {Yuchen Han and Cheng Yan and Wuyang Zhang},
+  title         = {More Rejective, Not More Discriminative: The Unit of Verification in Pre-Execution {LLM} Oversight},
+  year          = {2026},
+  eprint        = {2608.23941},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}
+
+@misc{yang2026agenttrust,
+  author        = {Chenglin Yang},
+  title         = {AgentTrust: A Self-Improving Trust Layer for {AI}-Agent Actions},
+  year          = {2026},
+  eprint        = {2606.08539},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}
+
+@misc{zerhoudi2026behind,
+  author        = {Saber Zerhoudi and Michael Granitzer and Dang Hai Dang and Jelena Mitrovic and Florian Lemmerich and Annette Hautli-Janisz and Stefan Katzenbeisser and Kanishka Ghosh Dastidar},
+  title         = {Behind the Prompt: The Agent-User Problem in Information Retrieval},
+  year          = {2026},
+  eprint        = {2603.03630},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.IR}
+}
+
+@misc{schwarz2026entanglement,
+  author        = {Dominik Schwarz},
+  title         = {The Entanglement Wall: Activation-Space Probes as Risk Detectors, Not Context Adjudicators},
+  year          = {2026},
+  eprint        = {2607.13075},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR}
+}
+
+@misc{uppaal2026opensafeintent,
+  author        = {Rheeya Uppaal and Seungwoo Lyu and Selina Sung and Junjie Hu},
+  title         = {OpenSafeIntent: Evaluating Intent-Calibrated Safe Completion Across Dual-Use Prompt Sets},
+  year          = {2026},
+  eprint        = {2607.02047},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL}
+}
+
+@inproceedings{syed2026same,
+  author        = {Mohammed Sameer Syed and Rozhin Yasaei},
+  title         = {Same Payload, Different Channel: Measuring Trust Asymmetry in Tool-Using Language Models},
+  year          = {2026},
+  booktitle     = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing ({EMNLP} 2026)},
+  note          = {To appear},
+  eprint        = {2606.00566},
+  archivePrefix = {arXiv}
+}
+
+@misc{roth2026hack,
+  author        = {Amit Roth and Ivan Bercovich and Yonathan Efroni},
+  title         = {Hack-Verifiable Terminal Bench: Evaluating Reward Hacking in Terminal Tasks},
+  year          = {2026},
+  eprint        = {2608.22103},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI}
+}
+
+
+%% ========================================================================
+%% AGENTDOJO FAMILY AND SUBSTRATE
+%% ========================================================================
+
+@inproceedings{debenedetti2024agentdojo,
+  author        = {Edoardo Debenedetti and Jie Zhang and Mislav Balunovi\'{c} and Luca Beurer-Kellner and Marc Fischer and Florian Tram\`{e}r},
+  title         = {AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for {LLM} Agents},
+  year          = {2024},
+  booktitle     = {Advances in Neural Information Processing Systems 37 ({NeurIPS} 2024) Datasets and Benchmarks Track},
+  url           = {https://openreview.net/forum?id=m1YYAQjO3w},
+  eprint        = {2406.13352},
+  archivePrefix = {arXiv}
+}
+
+@misc{debenedetti2025defeating,
+  author        = {Edoardo Debenedetti and Ilia Shumailov and Tianqi Fan and Jamie Hayes and Nicholas Carlini and Daniel Fabian and Christoph Kern and Chongyang Shi and Andreas Terzis and Florian Tram\`{e}r},
+  title         = {Defeating Prompt Injections by Design},
+  year          = {2025},
+  eprint        = {2503.18813},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR}
+}
+
+@misc{ma2026autodojo,
+  author        = {Xinhang Ma and Taoran Li and Chaowei Xiao and Zhiyuan Yu and Ning Zhang and Yevgeniy Vorobeychik},
+  title         = {AutoDojo: Adaptive Black-Box Attacks Reveal the Limits of {IPI} Defenses and Task-Specification Effects in {LLM} Agents},
+  year          = {2026},
+  eprint        = {2606.15057},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR}
+}
+
+@misc{chen2026learning,
+  author        = {Xin Chen and Jie Zhang and Florian Tram\`{e}r},
+  title         = {Learning to Inject: Automated Prompt Injection via Reinforcement Learning},
+  year          = {2026},
+  eprint        = {2602.05746},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+
+@misc{narisetty2026adaptive,
+  author        = {Praneeth Narisetty and Shiva Nagendra Babu Kore and Uday Kumar Reddy Kattamanchi and Jayaram Kumarapu},
+  title         = {Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in {LLM} Agents},
+  year          = {2026},
+  eprint        = {2606.26479},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR}
+}
+
+@inproceedings{hermon2026security,
+  author        = {Mitchell Hermon and Rahul Gupta and Weitong Ruan and Ekraam Sabir and Haohan Wang},
+  title         = {Security--Fidelity Tradeoffs: No Universal Defense Against Prompt Injection},
+  year          = {2026},
+  booktitle     = {Proceedings of the 43rd International Conference on Machine Learning ({ICML} 2026)},
+  note          = {Camera-ready title; the arXiv preprint (2606.30783) is titled "...The Hidden Cost of Prompt Injection Defense"},
+  eprint        = {2606.30783},
+  archivePrefix = {arXiv}
+}
+
+@misc{wang2026killchain,
+  author        = {Haochuan Kevin Wang and Zechen Zhang},
+  title         = {Kill-Chain Canaries: Stage-Level Tracking of Prompt Injection Across Attack Surfaces and Model Safety Tiers},
+  year          = {2026},
+  eprint        = {2603.28013},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR}
+}
+
+
+%% ========================================================================
+%% INFORMATION MEASURES: ESTIMATION BIAS VS EXACT COMPUTATION
+%% ========================================================================
+
+@article{paninski2003estimation,
+  author        = {Liam Paninski},
+  title         = {Estimation of Entropy and Mutual Information},
+  journal       = {Neural Computation},
+  volume        = {15},
+  number        = {6},
+  pages         = {1191--1253},
+  year          = {2003},
+  doi           = {10.1162/089976603321780272}
+}
+
+@article{antos2001convergence,
+  author        = {Andr{\'a}s Antos and Ioannis Kontoyiannis},
+  title         = {Convergence Properties of Functional Estimates for Discrete Distributions},
+  journal       = {Random Structures \& Algorithms},
+  volume        = {19},
+  number        = {3-4},
+  pages         = {163--193},
+  year          = {2001},
+  doi           = {10.1002/rsa.10019}
+}
+
+@inproceedings{mcallester2020formal,
+  author        = {David McAllester and Karl Stratos},
+  title         = {Formal Limitations on the Measurement of Mutual Information},
+  booktitle     = {Proceedings of the 23rd International Conference on Artificial Intelligence and Statistics ({AISTATS} 2020)},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {108},
+  pages         = {875--884},
+  publisher     = {PMLR},
+  year          = {2020},
+  url           = {https://proceedings.mlr.press/v108/mcallester20a.html}
+}
+
+@inproceedings{smith2009foundations,
+  author        = {Geoffrey Smith},
+  title         = {On the Foundations of Quantitative Information Flow},
+  booktitle     = {Foundations of Software Science and Computational Structures ({FoSSaCS} 2009)},
+  series        = {Lecture Notes in Computer Science},
+  volume        = {5504},
+  pages         = {288--302},
+  publisher     = {Springer},
+  year          = {2009},
+  doi           = {10.1007/978-3-642-00596-1_21}
+}
+
+@inproceedings{kopf2007information,
+  author        = {Boris K{\"o}pf and David Basin},
+  title         = {An Information-Theoretic Model for Adaptive Side-Channel Attacks},
+  booktitle     = {Proceedings of the 14th {ACM} Conference on Computer and Communications Security ({CCS} 2007)},
+  pages         = {286--296},
+  publisher     = {{ACM}},
+  year          = {2007},
+  doi           = {10.1145/1315245.1315282}
+}
+
+@inproceedings{alvim2012measuring,
+  author        = {M{\'a}rio S. Alvim and Kostas Chatzikokolakis and Catuscia Palamidessi and Geoffrey Smith},
+  title         = {Measuring Information Leakage Using Generalized Gain Functions},
+  booktitle     = {2012 {IEEE} 25th Computer Security Foundations Symposium ({CSF} 2012)},
+  pages         = {265--279},
+  publisher     = {{IEEE}},
+  year          = {2012},
+  doi           = {10.1109/CSF.2012.26}
+}
+
+@article{lindley1956measure,
+  author        = {D. V. Lindley},
+  title         = {On a Measure of the Information Provided by an Experiment},
+  journal       = {The Annals of Mathematical Statistics},
+  volume        = {27},
+  number        = {4},
+  pages         = {986--1005},
+  year          = {1956},
+  doi           = {10.1214/aoms/1177728069}
+}
+
+
+%% ========================================================================
+%% TIME-TO-EVENT / QUERIES-TO-SUCCESS / TAIL RISK
+%% ========================================================================
+
+@article{jonsson1997quantitative,
+  author        = {Erland Jonsson and Tomas Olovsson},
+  title         = {A Quantitative Model of the Security Intrusion Process Based on Attacker Behavior},
+  journal       = {IEEE Transactions on Software Engineering},
+  volume        = {23},
+  number        = {4},
+  pages         = {235--245},
+  year          = {1997},
+  doi           = {10.1109/32.588541}
+}
+
+@article{ryan2005proportional,
+  author        = {Julie J. C. H. Ryan and Daniel J. Ryan},
+  title         = {Proportional Hazards in Information Security},
+  journal       = {Risk Analysis},
+  volume        = {25},
+  number        = {1},
+  pages         = {141--149},
+  year          = {2005},
+  doi           = {10.1111/j.0272-4332.2005.00573.x}
+}
+
+@article{leversage2008estimating,
+  author        = {David John Leversage and Eric James Byres},
+  title         = {Estimating a System's Mean Time-to-Compromise},
+  journal       = {IEEE Security \& Privacy},
+  volume        = {6},
+  number        = {1},
+  pages         = {52--60},
+  year          = {2008},
+  doi           = {10.1109/MSP.2008.9}
+}
+
+@inproceedings{standaert2009unified,
+  author        = {Fran\c{c}ois-Xavier Standaert and Tal G. Malkin and Moti Yung},
+  title         = {A Unified Framework for the Analysis of Side-Channel Key Recovery Attacks},
+  booktitle     = {Advances in Cryptology --- {EUROCRYPT} 2009},
+  series        = {Lecture Notes in Computer Science},
+  volume        = {5479},
+  pages         = {443--461},
+  publisher     = {Springer},
+  year          = {2009},
+  doi           = {10.1007/978-3-642-01001-9_26}
+}
+
+@inproceedings{kocher1999differential,
+  author        = {Paul Kocher and Joshua Jaffe and Benjamin Jun},
+  title         = {Differential Power Analysis},
+  booktitle     = {Advances in Cryptology --- {CRYPTO} '99},
+  series        = {Lecture Notes in Computer Science},
+  volume        = {1666},
+  pages         = {388--397},
+  publisher     = {Springer},
+  year          = {1999},
+  doi           = {10.1007/3-540-48405-1_25}
+}
+
+@inproceedings{ilyas2018black,
+  author        = {Andrew Ilyas and Logan Engstrom and Anish Athalye and Jessy Lin},
+  title         = {Black-Box Adversarial Attacks with Limited Queries and Information},
+  booktitle     = {Proceedings of the 35th International Conference on Machine Learning ({ICML} 2018)},
+  series        = {Proceedings of Machine Learning Research},
+  volume        = {80},
+  pages         = {2137--2146},
+  publisher     = {PMLR},
+  year          = {2018},
+  url           = {https://proceedings.mlr.press/v80/ilyas18a.html}
+}
+
+@inproceedings{hughes2025best,
+  author        = {John Hughes and Sara Price and Aengus Lynch and Rylan Schaeffer and Fazl Barez and Arushi Somani and Sanmi Koyejo and Henry Sleight and Erik Jones and Ethan Perez and Mrinank Sharma},
+  title         = {Best-of-{N} Jailbreaking},
+  booktitle     = {Advances in Neural Information Processing Systems 38 ({NeurIPS} 2025)},
+  pages         = {81314--81398},
+  year          = {2025},
+  doi           = {10.52202/085713-2453}
+}
+
+@article{rockafellar2000optimization,
+  author        = {R. Tyrrell Rockafellar and Stanislav Uryasev},
+  title         = {Optimization of Conditional Value-at-Risk},
+  journal       = {The Journal of Risk},
+  volume        = {2},
+  number        = {3},
+  pages         = {21--41},
+  year          = {2000},
+  doi           = {10.21314/JOR.2000.038}
+}
+
+%% ===================================================================
+%% ADDED 2026-08-28 — v9-required works + delta-novelty-check collisions.
+%% 16/16 verified (arXiv id_list, Crossref, DBLP, ACL Anthology, OpenReview).
+%% CITATION-STRENGTH FLAGS — single-author, unvenued, zero-citation 2026 preprints:
+%%   arimbur2026tries, gumaan2026feedback, tailor2026verifier, santosgrueiro2026evaluation
+%%   gumaan2026feedback is our CLOSEST collision and was 4 days old at citation time —
+%%   cite as CONCURRENT work, never as a settled finding.
+%% TITLE HAZARDS:
+%%   zhu2026toolmaze  — 'ToolMaze' appears nowhere in the title (it is the benchmark name)
+%%   panfilov2026capability — title CHANGED between versions; DBLP/ICML-workshop still carry
+%%     'Scaling Laws ... Red-Teaming'; we use the ICLR 2026 camera-ready 'Scaling Trends ... Based'
+%%   naghdi2016schema — YEAR TRAP: OpenAlex/Crossref-created say 2015 (online-first);
+%%     DBLP/S2/published-print say 2016. Cite 2016. Journal article, not the ISCISC paper.
+%% ===================================================================
+%% ========================================================================
+%% BATCH A -- the original 8 requests (9 entries; Blackwell yields two)
+%% All retrieved and verified 2026-08-28.
+%% ========================================================================
+
+@misc{zhu2026toolmaze,
+  author        = {Dongsheng Zhu and Xuchen Ma and Yucheng Shen and Xiang Li and Yukun Zhao and Shuaiqiang Wang and Lingyong Yan and Dawei Yin},
+  title         = {When Tools Fail: Benchmarking Dynamic Replanning and Anomaly Recovery in {LLM} Agents},
+  year          = {2026},
+  eprint        = {2606.05806},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  note          = {arXiv:2606.05806},
+}
+
+@misc{arimbur2026tries,
+  author        = {Johin Johny Arimbur},
+  title         = {How Many Tries Does It Take? {Iterative} Self-Repair in {LLM} Code Generation Across Model Scales and Benchmarks},
+  year          = {2026},
+  eprint        = {2604.10508},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2604.10508},
+}
+
+@inproceedings{krishnamurthy2024explore,
+  author        = {Akshay Krishnamurthy and Keegan Harris and Dylan J. Foster and Cyril Zhang and Aleksandrs Slivkins},
+  title         = {Can Large Language Models Explore In-Context?},
+  booktitle     = {Advances in Neural Information Processing Systems 37 ({NeurIPS} 2024)},
+  pages         = {120124--120158},
+  year          = {2024},
+  doi           = {10.52202/079017-3818},
+  url           = {http://papers.nips.cc/paper_files/paper/2024/hash/d951f73c521d069fefbb73396df01424-Abstract-Conference.html},
+  eprint        = {2403.15371},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{panfilov2026capability,
+  author        = {Alexander Panfilov and Paul Kassianik and Maksym Andriushchenko and Jonas Geiping},
+  title         = {Capability-Based Scaling Trends for {LLM}-Based Red-Teaming},
+  booktitle     = {The Fourteenth International Conference on Learning Representations ({ICLR} 2026)},
+  year          = {2026},
+  url           = {https://openreview.net/forum?id=1InFGGz1D5},
+  eprint        = {2505.20162},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{zhang2026fission,
+  author        = {Zhiwei Zhang and Fei Zhao and Rui Wang and Zezhong Wang and Bin Liang and Jiakang Wang and Yao Hu and Shaosheng Cao and Kam-Fai Wong},
+  title         = {Robust Tool Use via {Fission-GRPO}: Learning to Recover from Execution Errors},
+  booktitle     = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages         = {40477--40491},
+  publisher     = {Association for Computational Linguistics},
+  address       = {San Diego, California, United States},
+  year          = {2026},
+  url           = {https://aclanthology.org/2026.acl-long.1880/},
+  doi           = {10.18653/v1/2026.acl-long.1880},
+  eprint        = {2601.15625},
+  archivePrefix = {arXiv}
+}
+
+@article{naghdi2016schema,
+  author        = {Sepideh Naghdi and Morteza Amini},
+  title         = {Preventing Database Schema Extraction by Error Message Handling},
+  journal       = {Information Systems},
+  volume        = {56},
+  pages         = {135--156},
+  year          = {2016},
+  publisher     = {Elsevier},
+  issn          = {0306-4379},
+  doi           = {10.1016/j.is.2015.09.010}
+}
+
+@inproceedings{yang2026peering,
+  author        = {Ziqing Yang and Yixin Wu and Rui Wen and Michael Backes and Yang Zhang},
+  title         = {Peering Behind the Shield: Guardrail Identification in Large Language Models},
+  booktitle     = {Findings of the Association for Computational Linguistics: {ACL} 2026},
+  pages         = {11663--11676},
+  publisher     = {Association for Computational Linguistics},
+  address       = {San Diego, California, United States},
+  year          = {2026},
+  url           = {https://aclanthology.org/2026.findings-acl.566/},
+  doi           = {10.18653/v1/2026.findings-acl.566},
+  eprint        = {2502.01241},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{blackwell1951comparison,
+  author        = {David Blackwell},
+  title         = {Comparison of Experiments},
+  booktitle     = {Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability},
+  pages         = {93--102},
+  publisher     = {University of California Press},
+  address       = {Berkeley, CA},
+  year          = {1951},
+  doi           = {10.1525/9780520411586-009}
+}
+
+@article{blackwell1953equivalent,
+  author        = {David Blackwell},
+  title         = {Equivalent Comparisons of Experiments},
+  journal       = {The Annals of Mathematical Statistics},
+  volume        = {24},
+  number        = {2},
+  pages         = {265--272},
+  year          = {1953},
+  publisher     = {Institute of Mathematical Statistics},
+  doi           = {10.1214/aoms/1177729032}
+}
+
+
+%% ========================================================================
+%% BATCH B -- novelty-check collision papers (8 entries)
+%% All retrieved and verified 2026-08-28.
+%% ========================================================================
+
+@misc{gumaan2026feedback,
+  author        = {Esmail Gumaan},
+  title         = {Feedback That Backfires: Why Small Language Model Agents Repeat the Call They Just Watched Fail},
+  year          = {2026},
+  eprint        = {2608.23651},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2608.23651},
+}
+
+@misc{canedo2026selfreflective,
+  author        = {Arquimedes Canedo and Grama Chethan},
+  title         = {Self-Reflective {APIs}: Structure Beats Verbosity for {AI} Agent Recovery},
+  year          = {2026},
+  eprint        = {2606.05037},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {arXiv:2606.05037},
+}
+
+@misc{tailor2026verifier,
+  author        = {Om Tailor},
+  title         = {Verifier-Bound Communication for {LLM} Agents: Certified Bounds on Covert Signaling},
+  year          = {2026},
+  eprint        = {2603.00381},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2603.00381},
+}
+
+@misc{yao2025guardrail,
+  author        = {Hongwei Yao and Yun Xia and Shuo Shao and Haoran Shi and Tong Qiao and Cong Wang},
+  title         = {Black-Box Guardrail Reverse-Engineering Attack},
+  year          = {2025},
+  eprint        = {2511.04215},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2511.04215},
+}
+
+@inproceedings{wang2025inferentially,
+  author        = {Shuaiqi Wang and Shuran Zheng and Zinan Lin and Giulia Fanti and Zhiwei Steven Wu},
+  title         = {Inferentially-Private Private Information},
+  booktitle     = {Proceedings of the {ACM} on Web Conference 2025 ({WWW} 2025)},
+  pages         = {2579--2595},
+  publisher     = {{ACM}},
+  address       = {Sydney, NSW, Australia},
+  year          = {2025},
+  doi           = {10.1145/3696410.3714702},
+  eprint        = {2410.17095},
+  archivePrefix = {arXiv}
+}
+
+@misc{santosgrueiro2026evaluation,
+  author        = {Igor Santos-Grueiro},
+  title         = {When Evaluation Becomes a Side Channel: Regime Leakage and Structural Mitigations for Alignment Assessment},
+  year          = {2026},
+  eprint        = {2602.08449},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  note          = {arXiv:2602.08449},
+}
+
+@misc{ismailov2025edits,
+  author        = {Altynbek Ismailov and Salia Asanova},
+  title         = {Small Edits, Big Consequences: Telling Good from Bad Robustness in Large Language Models},
+  year          = {2025},
+  eprint        = {2507.15868},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {arXiv:2507.15868},
+}
+
+@misc{baek2026leakage,
+  author        = {Hankyul Baek and Jaewon Noh and Sang Seo and Yongsu Kim and Gabriel Waikin Loh Matienzo and Young Il Kim and Ee Wei Seah and Akriti Vij},
+  title         = {An Evaluation of Data Leakage Risks in Tool-Using {LLM} Agents in Realistic Scenarios},
+  year          = {2026},
+  eprint        = {2606.17114},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {Joint evaluation by the Singapore and Korea AI Safety Institutes}
+}
+
+%% === merged from classical_extraction_lineage.bib 2026-08-28 ===
+@inproceedings{tramer2016stealing,
+  title     = {Stealing Machine Learning Models via Prediction {APIs}},
+  author    = {Tram{\`e}r, Florian and Zhang, Fan and Juels, Ari and
+               Reiter, Michael K. and Ristenpart, Thomas},
+  booktitle = {Proceedings of the 25th {USENIX} Security Symposium
+               ({USENIX} Security 16)},
+  pages     = {601--618},
+  year      = {2016},
+  publisher = {USENIX Association},
+  note      = {arXiv:1609.02943}
+}   % 2191 cites [FOUNDATIONAL]
+
+@inproceedings{jagielski2020high,
+  title     = {High Accuracy and High Fidelity Extraction of Neural Networks},
+  author    = {Jagielski, Matthew and Carlini, Nicholas and Berthelot, David
+               and Kurakin, Alex and Papernot, Nicolas},
+  booktitle = {Proceedings of the 29th {USENIX} Security Symposium
+               ({USENIX} Security 20)},
+  pages     = {1345--1362},
+  year      = {2020},
+  publisher = {USENIX Association},
+  note      = {arXiv:1909.01838}
+}   % 485 cites [FOUNDATIONAL]
+
+@inproceedings{carlini2020cryptanalytic,
+  title     = {Cryptanalytic Extraction of Neural Network Models},
+  author    = {Carlini, Nicholas and Jagielski, Matthew and Mironov, Ilya},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2020},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12172},
+  pages     = {189--218},
+  year      = {2020},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-030-56877-1_7},
+  note      = {arXiv:2003.04884}
+}   % 170 cites [FOUNDATIONAL]
+
+@inproceedings{carlini2024stealing,
+  title     = {Stealing Part of a Production Language Model},
+  author    = {Carlini, Nicholas and Paleka, Daniel and
+               Dvijotham, Krishnamurthy Dj and Steinke, Thomas and
+               Hayase, Jonathan and Cooper, A. Feder and Lee, Katherine and
+               Jagielski, Matthew and Nasr, Milad and Conmy, Arthur and
+               Wallace, Eric and Rolnick, David and Tram{\`e}r, Florian},
+  booktitle = {Proceedings of the 41st International Conference on
+               Machine Learning ({ICML})},
+  year      = {2024},
+  note      = {arXiv:2403.06634}
+}   % 203 cites [FOUNDATIONAL]
+
+@inproceedings{chandrasekaran2020exploring,
+  title     = {Exploring Connections Between Active Learning and
+               Model Extraction},
+  author    = {Chandrasekaran, Varun and Chaudhuri, Kamalika and
+               Giacomelli, Irene and Jha, Somesh and Yan, Songbai},
+  booktitle = {Proceedings of the 29th {USENIX} Security Symposium
+               ({USENIX} Security 20)},
+  pages     = {1309--1326},
+  year      = {2020},
+  publisher = {USENIX Association},
+  note      = {arXiv:1811.02054}
+}   % 201 cites [FOUNDATIONAL]
+
+@article{oliynyk2023know,
+  title   = {I Know What You Trained Last Summer: A Survey on Stealing
+             Machine Learning Models and Defences},
+  author  = {Oliynyk, Daryna and Mayer, Rudolf and Rauber, Andreas},
+  journal = {{ACM} Computing Surveys},
+  volume  = {55},
+  number  = {14s},
+  pages   = {1--41},
+  year    = {2023},
+  doi     = {10.1145/3595292}
+}   % 196 cites [FOUNDATIONAL]
+
+@article{zhao2025llmextraction,
+  title   = {A Survey on Model Extraction Attacks and Defenses for
+             Large Language Models},
+  author  = {Zhao, Kaixiang and Li, Lincan and Ding, Kaize and
+             Gong, Neil Zhenqiang and Zhao, Yue and Dong, Yushun},
+  journal = {arXiv preprint arXiv:2506.22521},
+  year    = {2025}
+}   % 30 cites
+
+% ---------------------------------------------------------------------
+% BODY 2 — ADVERSARIAL CLASSIFIER REVERSE ENGINEERING (ACRE)
+% ---------------------------------------------------------------------
+
+@inproceedings{lowd2005adversarial,
+  title     = {Adversarial Learning},
+  author    = {Lowd, Daniel and Meek, Christopher},
+  booktitle = {Proceedings of the Eleventh {ACM} {SIGKDD} International
+               Conference on Knowledge Discovery in Data Mining ({KDD} '05)},
+  pages     = {641--647},
+  year      = {2005},
+  publisher = {ACM},
+  doi       = {10.1145/1081870.1081950}
+}   % 923 cites [FOUNDATIONAL] -- defines ACRE-learnability
+
+@article{nelson2012query,
+  title   = {Query Strategies for Evading Convex-Inducing Classifiers},
+  author  = {Nelson, Blaine and Rubinstein, Benjamin I. P. and Huang, Ling
+             and Joseph, Anthony D. and Lee, Steven J. and Rao, Satish and
+             Tygar, J. D.},
+  journal = {Journal of Machine Learning Research},
+  volume  = {13},
+  pages   = {1293--1332},
+  year    = {2012},
+  note    = {arXiv:1007.0484}
+}   % 124 cites [FOUNDATIONAL]
+
+@inproceedings{nelson2010near,
+  title     = {Near-Optimal Evasion of Convex-Inducing Classifiers},
+  author    = {Nelson, Blaine and Rubinstein, Benjamin I. P. and Huang, Ling
+               and Joseph, Anthony D. and Lau, Shing-hon and Lee, Steven J.
+               and Rao, Satish and Tran, Anthony and Tygar, J. D.},
+  booktitle = {Proceedings of the 13th International Conference on Artificial
+               Intelligence and Statistics ({AISTATS})},
+  year      = {2010},
+  note      = {arXiv:1003.2751}
+}   % 55 cites
+
+@inproceedings{chen2017nearoptimal,
+  title     = {Near-Optimal Active Learning of Halfspaces via Query Synthesis
+               in the Noisy Setting},
+  author    = {Chen, Lin and Hassani, Hamed and Karbasi, Amin},
+  booktitle = {Proceedings of the {AAAI} Conference on Artificial Intelligence},
+  volume    = {31},
+  year      = {2017},
+  doi       = {10.1609/aaai.v31i1.10783}
+}   % 15 cites
+
+% ---------------------------------------------------------------------
+% BODY 3 — CRYPTOGRAPHIC ORACLE ATTACKS & ERROR-MESSAGE VERBOSITY
+% ---------------------------------------------------------------------
+
+@inproceedings{manger2001chosen,
+  title     = {A Chosen Ciphertext Attack on {RSA} Optimal Asymmetric
+               Encryption Padding ({OAEP}) as Standardized in {PKCS} \#1 v2.0},
+  author    = {Manger, James},
+  booktitle = {Advances in Cryptology -- {CRYPTO} 2001},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {2139},
+  pages     = {230--238},
+  year      = {2001},
+  publisher = {Springer},
+  doi       = {10.1007/3-540-44647-8_14}
+}   % 152 cites [FOUNDATIONAL] -- one extra distinguishable error is fatal
+
+@inproceedings{ronen2019nine,
+  title     = {The 9 Lives of Bleichenbacher's {CAT}: New Cache {AT}tacks on
+               {TLS} Implementations},
+  author    = {Ronen, Eyal and Gillham, Robert and Genkin, Daniel and
+               Shamir, Adi and Wong, David and Yarom, Yuval},
+  booktitle = {2019 {IEEE} Symposium on Security and Privacy ({SP})},
+  pages     = {435--452},
+  year      = {2019},
+  doi       = {10.1109/SP.2019.00062}
+}   % 60 cites
+
+@misc{capec463,
+  title        = {{CAPEC-463}: Padding Oracle Crypto Attack},
+  author       = {{MITRE Corporation}},
+  howpublished = {Common Attack Pattern Enumeration and Classification},
+  year         = {2026},
+  note         = {Listed as a Related Attack Pattern of CWE-209.
+                  \url{https://capec.mitre.org/data/definitions/463.html}}
+}
+
+% ---------------------------------------------------------------------
+% BODY 4 — QUERY COMPLEXITY OF THRESHOLD LEARNING
+% ---------------------------------------------------------------------
+
+@article{castro2008minimax,
+  title   = {Minimax Bounds for Active Learning},
+  author  = {Castro, Rui M. and Nowak, Robert D.},
+  journal = {{IEEE} Transactions on Information Theory},
+  volume  = {54},
+  number  = {5},
+  pages   = {2339--2353},
+  year    = {2008},
+  doi     = {10.1109/TIT.2008.920189}
+}   % 260 cites [FOUNDATIONAL] -- COLT'07 version: doi 10.1007/978-3-540-72927-3_3
+
+@inproceedings{kane2017active,
+  title     = {Active Classification with Comparison Queries},
+  author    = {Kane, Daniel M. and Lovett, Shachar and Moran, Shay and
+               Zhang, Jiapeng},
+  booktitle = {2017 {IEEE} 58th Annual Symposium on Foundations of Computer
+               Science ({FOCS})},
+  pages     = {355--366},
+  year      = {2017},
+  doi       = {10.1109/FOCS.2017.40},
+  note      = {arXiv:1704.03564}
+}   % 76 cites -- Omega(n) labels vs O(log n) labels+comparisons
+
+@inproceedings{beygelzimer2016search,
+  title     = {Search Improves Label for Active Learning},
+  author    = {Beygelzimer, Alina and Hsu, Daniel and Langford, John and
+               Zhang, Chicheng},
+  booktitle = {Advances in Neural Information Processing Systems 29
+               ({NeurIPS})},
+  year      = {2016},
+  note      = {arXiv:1602.07265}
+}   % 29 cites
+
+@inproceedings{hopkins2020power,
+  title     = {The Power of Comparisons for Actively Learning
+               Linear Classifiers},
+  author    = {Hopkins, Max and Kane, Daniel M. and Lovett, Shachar},
+  booktitle = {Advances in Neural Information Processing Systems 33
+               ({NeurIPS})},
+  year      = {2020},
+  note      = {arXiv:1907.03816}
+}
+
+@inproceedings{bressan2022active,
+  title     = {Active Learning of Classifiers with Label and Seed Queries},
+  author    = {Bressan, Marco and Cesa-Bianchi, Nicol{\`o} and
+               Lattanzi, Silvio and Paudice, Andrea and Thiessen, Maximilian},
+  booktitle = {Advances in Neural Information Processing Systems 35
+               ({NeurIPS})},
+  year      = {2022},
+  note      = {arXiv:2209.03996}
+}
+
+@inproceedings{okoroafor2023nonstochastic,
+  title     = {Non-Stochastic {CDF} Estimation Using Threshold Queries},
+  author    = {Okoroafor, Princewill and Gupta, Vaishnavi and
+               Kleinberg, Robert and Goh, Eleanor},
+  booktitle = {Proceedings of the 2023 Annual {ACM-SIAM} Symposium on
+               Discrete Algorithms ({SODA})},
+  year      = {2023},
+  note      = {arXiv:2301.05682}
+}
+
+@inproceedings{zhang2024learning,
+  title     = {Learning Thresholds with Latent Values and Censored Feedback},
+  author    = {Zhang, Jiahao and Lin, Tao and Zheng, Weiqiang and
+               Feng, Zhe and Teng, Yifeng},
+  booktitle = {International Conference on Learning Representations ({ICLR})},
+  year      = {2024},
+  note      = {arXiv:2312.04653}
+}
+
+@inproceedings{gluch2021query,
+  title     = {Query Complexity of Adversarial Attacks},
+  author    = {G{\l}uch, Grzegorz and Urbanke, R{\"u}diger},
+  booktitle = {Proceedings of the 38th International Conference on
+               Machine Learning ({ICML})},
+  year      = {2021},
+  note      = {arXiv:2010.01039}
+}
+
+% ---------------------------------------------------------------------
+% BODY 5 — DP ACCOUNTING FOR THRESHOLD QUERIES; QUERY BUDGETS AS DEFENCE
+% ---------------------------------------------------------------------
+
+@inproceedings{dwork2009complexity,
+  title     = {On the Complexity of Differentially Private Data Release:
+               Efficient Algorithms and Hardness Results},
+  author    = {Dwork, Cynthia and Naor, Moni and Reingold, Omer and
+               Rothblum, Guy N. and Vadhan, Salil},
+  booktitle = {Proceedings of the 41st Annual {ACM} Symposium on Theory of
+               Computing ({STOC} '09)},
+  pages     = {381--390},
+  year      = {2009},
+  publisher = {ACM},
+  doi       = {10.1145/1536414.1536467}
+}   % 523 cites [FOUNDATIONAL] -- origin of Sparse Vector / AboveThreshold
+
+@article{lyu2017understanding,
+  title   = {Understanding the Sparse Vector Technique for
+             Differential Privacy},
+  author  = {Lyu, Min and Su, Dong and Li, Ninghui},
+  journal = {Proceedings of the {VLDB} Endowment},
+  volume  = {10},
+  number  = {6},
+  pages   = {637--648},
+  year    = {2017},
+  note    = {arXiv:1603.01699}
+}   % 194 cites [FOUNDATIONAL] -- most published SVT variants are NOT private
+
+@inproceedings{kaplan2021sparse,
+  title     = {The Sparse Vector Technique, Revisited},
+  author    = {Kaplan, Haim and Mansour, Yishay and Stemmer, Uri},
+  booktitle = {Proceedings of the 34th Conference on Learning Theory ({COLT})},
+  year      = {2021},
+  note      = {arXiv:2010.00917}
+}   % 21 cites
+
+@article{chen2015privacy,
+  title   = {On the Privacy Properties of Variants on the
+             Sparse Vector Technique},
+  author  = {Chen, Yan and Machanavajjhala, Ashwin},
+  journal = {arXiv preprint arXiv:1508.07306},
+  year    = {2015}
+}   % 24 cites -- generalized private threshold testing is not eps-DP for any finite eps
+
+@inproceedings{juuti2019prada,
+  title     = {{PRADA}: Protecting Against {DNN} Model Stealing Attacks},
+  author    = {Juuti, Mika and Szyller, Sebastian and Marchal, Samuel and
+               Asokan, N.},
+  booktitle = {2019 {IEEE} European Symposium on Security and Privacy
+               ({EuroS\&P})},
+  pages     = {512--527},
+  year      = {2019},
+  doi       = {10.1109/EuroSP.2019.00044},
+  note      = {arXiv:1805.02628}
+}   % 535 cites [FOUNDATIONAL]
+
+@article{pal2021stateful,
+  title   = {Stateful Detection of Model Extraction Attacks},
+  author  = {Pal, Soham and Gupta, Yash and Kanade, Aditya and
+             Shevade, Shirish},
+  journal = {arXiv preprint arXiv:2107.05166},
+  year    = {2021}
+}
+
+@inproceedings{dziedzic2022increasing,
+  title     = {Increasing the Cost of Model Extraction with Calibrated
+               Proof of Work},
+  author    = {Dziedzic, Adam and Kaleem, Muhammad Ahmad and Lu, Yu Shen and
+               Papernot, Nicolas},
+  booktitle = {International Conference on Learning Representations ({ICLR})},
+  year      = {2022},
+  note      = {Spotlight. arXiv:2201.09243}
+}   % 40 cites
+
+@inproceedings{dubinski2023bucks,
+  title     = {Bucks for Buckets ({B4B}): Active Defenses Against
+               Stealing Encoders},
+  author    = {Dubi{\'n}ski, Jan and Pawlak, Stanis{\l}aw and
+               Boenisch, Franziska and Trzci{\'n}ski, Tomasz and
+               Dziedzic, Adam},
+  booktitle = {Advances in Neural Information Processing Systems 36
+               ({NeurIPS})},
+  year      = {2023},
+  note      = {arXiv:2310.08571}
+}
+
+@inproceedings{kesarwani2018model,
+  title     = {Model Extraction Warning in {MLaaS} Paradigm},
+  author    = {Kesarwani, Manish and Mukhoty, Bhaskar and Arya, Vijay and
+               Mehta, Sameep},
+  booktitle = {Proceedings of the 34th Annual Computer Security Applications
+               Conference ({ACSAC})},
+  pages     = {371--380},
+  year      = {2018},
+  note      = {arXiv:1711.07221}
+}
+
+% ---------------------------------------------------------------------
+% BODY 6 — EXPLANATION-AS-BOUNDARY-DISCLOSURE
+% (the direct ML precedent for the disclosure separation)
+% ---------------------------------------------------------------------
+
+@inproceedings{milli2019model,
+  title     = {Model Reconstruction from Model Explanations},
+  author    = {Milli, Smitha and Schmidt, Ludwig and Dragan, Anca D. and
+               Hardt, Moritz},
+  booktitle = {Proceedings of the Conference on Fairness, Accountability,
+               and Transparency ({FAT*} '19)},
+  pages     = {1--9},
+  year      = {2019},
+  publisher = {ACM},
+  doi       = {10.1145/3287560.3287562},
+  note      = {arXiv:1807.05185}
+}   % 211 cites [FOUNDATIONAL] -- gradient oracle: queries independent of dimension
+
+@article{aivodji2020model,
+  title   = {Model Extraction from Counterfactual Explanations},
+  author  = {A{\"i}vodji, Ulrich and Bolot, Alexandre and Gambs, S{\'e}bastien},
+  journal = {arXiv preprint arXiv:2009.01884},
+  year    = {2020}
+}   % 65 cites
+
+@inproceedings{wang2022dualcf,
+  title     = {{DualCF}: Efficient Model Extraction Attack from
+               Counterfactual Explanations},
+  author    = {Wang, Yongjie and Qian, Hangwei and Miao, Chunyan},
+  booktitle = {Proceedings of the 2022 {ACM} Conference on Fairness,
+               Accountability, and Transparency ({FAccT} '22)},
+  pages     = {1318--1329},
+  year      = {2022},
+  publisher = {ACM},
+  doi       = {10.1145/3531146.3533188},
+  note      = {arXiv:2205.06504}
+}   % 52 cites
+
+@inproceedings{dissanayake2024model,
+  title     = {Model Reconstruction Using Counterfactual Explanations:
+               A Perspective From Polytope Theory},
+  author    = {Dissanayake, Pasan and Dutta, Sanghamitra},
+  booktitle = {Advances in Neural Information Processing Systems 37
+               ({NeurIPS})},
+  pages     = {83397--83429},
+  year      = {2024},
+  note      = {arXiv:2405.05369}
+}   % 16 cites
+
+@inproceedings{khouna2025counterfactuals,
+  title     = {From Counterfactuals to Trees: Competitive Analysis of
+               Model Extraction Attacks},
+  author    = {Khouna, Awa and Ferry, Julien and Vidal, Thibaut},
+  booktitle = {Advances in Neural Information Processing Systems 38
+               ({NeurIPS})},
+  year      = {2025},
+  note      = {arXiv:2502.05325}
+}
+
+@article{otto2026linear,
+  title   = {Linear Model Extraction via Factual and Counterfactual Queries},
+  author  = {Otto, Daan and Kurtz, Jannis and den Hertog, Dick and
+             Birbil, {\c{S}}. {\.I}lker},
+  journal = {arXiv preprint arXiv:2602.09748},
+  year    = {2026}
+}
+
+% ---------------------------------------------------------------------
+% BODY 7 — LLM-AGENT GUARDRAIL PROBING (the Q2 frontier)
+% ---------------------------------------------------------------------
+
+@article{rager2025discovering,
+  title   = {Discovering Forbidden Topics in Language Models},
+  author  = {Rager, Can and Wendler, Chris and Gandikota, Rohit and
+             Bau, David},
+  journal = {arXiv preprint arXiv:2505.17441},
+  year    = {2025}
+}
+
+@article{heverin2026prompt,
+  title   = {Prompt Injection Evaluations: Refusal Boundary Instability and
+             Artifact-Dependent Compliance in {GPT-4}-Series Models},
+  author  = {Heverin, Thomas},
+  journal = {arXiv preprint arXiv:2601.17911},
+  year    = {2026}
+}
+
+@article{hong2026symbolic,
+  title   = {Don't Make Models Guess Security and Safety: Symbolic Guardrails
+             for Domain-Specific {AI} Agents},
+  author  = {Hong, Yining and She, Yining and Kang, Eunsuk and
+             Timperley, Christopher S. and K{\"a}stner, Christian},
+  journal = {arXiv preprint arXiv:2604.15579},
+  year    = {2026}
+}   % 74% of agent security requirements are symbolically enforceable
+@article{tversky1981framing,
+  author  = {Tversky, Amos and Kahneman, Daniel},
+  title   = {The Framing of Decisions and the Psychology of Choice},
+  journal = {Science},
+  volume  = {211},
+  number  = {4481},
+  pages   = {453--458},
+  year    = {1981},
+  doi     = {10.1126/science.7455683},
+}
+
+@article{sims2003implications,
+  author  = {Sims, Christopher A.},
+  title   = {Implications of Rational Inattention},
+  journal = {Journal of Monetary Economics},
+  volume  = {50},
+  number  = {3},
+  pages   = {665--690},
+  year    = {2003},
+  doi     = {10.1016/S0304-3932(03)00029-1},
+}
+
+@article{matejka2015rational,
+  author  = {Mat{\v{e}}jka, Filip and McKay, Alisdair},
+  title   = {Rational Inattention to Discrete Choices: A New Foundation for the Multinomial Logit Model},
+  journal = {American Economic Review},
+  volume  = {105},
+  number  = {1},
+  pages   = {272--298},
+  year    = {2015},
+  doi     = {10.1257/aer.20130047},
+}
+
+@article{kamenica2011bayesian,
+  author  = {Kamenica, Emir and Gentzkow, Matthew},
+  title   = {Bayesian Persuasion},
+  journal = {American Economic Review},
+  volume  = {101},
+  number  = {6},
+  pages   = {2590--2615},
+  year    = {2011},
+  doi     = {10.1257/aer.101.6.2590},
+}
+
+@article{lipnowski2018disclosure,
+  author  = {Lipnowski, Elliot and Mathevet, Laurent},
+  title   = {Disclosure to a Psychological Audience},
+  journal = {American Economic Journal: Microeconomics},
+  volume  = {10},
+  number  = {4},
+  pages   = {67--93},
+  year    = {2018},
+  doi     = {10.1257/mic.20160247},
+}
+
+@article{frank2012predicting,
+  author  = {Frank, Michael C. and Goodman, Noah D.},
+  title   = {Predicting Pragmatic Reasoning in Language Games},
+  journal = {Science},
+  volume  = {336},
+  number  = {6084},
+  pages   = {998},
+  year    = {2012},
+  doi     = {10.1126/science.1218633},
+}
+
+@inproceedings{xu2020theory,
+  author    = {Xu, Yilun and Zhao, Shengjia and Song, Jiaming and Stewart, Russell and Ermon, Stefano},
+  title     = {A Theory of Usable Information under Computational Constraints},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2020},
+  url       = {https://openreview.net/forum?id=r1eBeyHFDH},
+}
+
+@unpublished{bloedel2021persuading,
+  author = {Bloedel, Alexander W. and Segal, Ilya},
+  title  = {Persuading a Rationally Inattentive Agent},
+  year   = {2021},
+  month  = sep,
+  note   = {Working paper; supersedes ``Persuasion with Rational Inattention'' (2018)},
+}
+
+@article{arrow1982risk,
+  author    = {Arrow, Kenneth J.},
+  title     = {Risk Perception in Psychology and Economics},
+  journal   = {Economic Inquiry},
+  volume    = {20},
+  number    = {1},
+  pages     = {1--9},
+  year      = {1982},
+  publisher = {Wiley},
+  doi       = {10.1111/j.1465-7295.1982.tb01138.x},
+}
+
+%% ---- added 2026-09-02 after the cold reviewer panel (all verified via arXiv API / DBLP / Crossref) ----
+@misc{needham2025llms,
+  title         = {Large Language Models Often Know When They Are Being Evaluated},
+  author        = {Joe Needham and Giles Edkins and Govind Pimpale and Henning Bartsch and Marius Hobbhahn},
+  year          = {2025},
+  eprint        = {2505.23836},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {arXiv:2505.23836}
+}
+@inproceedings{abdelnabi2025hawthorne,
+  title         = {The {Hawthorne} Effect in Reasoning Models: Evaluating and Steering Test Awareness},
+  author        = {Sahar Abdelnabi and Ahmed Salem},
+  booktitle     = {Advances in Neural Information Processing Systems 38 ({NeurIPS} 2025)},
+  pages         = {156975--157002},
+  year          = {2025},
+  doi           = {10.52202/085713-4731},
+  eprint        = {2505.14617},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2505.14617}
+}
+@misc{knecht2026evaluation,
+  title         = {Evaluation Awareness in Language Models Has Limited Effect on Behaviour},
+  author        = {Amelie Knecht and Lucas Florin and Thilo Hagendorff},
+  year          = {2026},
+  eprint        = {2605.05835},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2605.05835}
+}
+@misc{hackett2026behind,
+  title         = {Behind the Refusal: Determining Guardrail Activation via Behavioral Monitoring},
+  author        = {William Hackett and Peter Garraghan},
+  year          = {2026},
+  eprint        = {2607.02121},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2607.02121}
+}
+@inproceedings{sah2026verifier,
+  title         = {The Verifier Tax: Horizon Dependent Safety--Success Tradeoffs in Tool Using {LLM} Agents},
+  author        = {Tanmay Sah and Vishal Srivastava and Dolly Sah and Kayden Jordan},
+  booktitle     = {Proceedings of the {ACM} Conference on {AI} and Agentic Systems ({CAIS} '26)},
+  pages         = {785--799},
+  year          = {2026},
+  publisher     = {ACM},
+  doi           = {10.1145/3786335.3813160},
+  note          = {arXiv:2603.19328}
+}
+
+%% ========================================================================
+%% CONCURRENT WORK (camera-ready, added 2026-11-23). Uncited until the author cites them.
+%% anonymous2026denials: title, anonymity and status as read from the OpenReview API on
+%%   2026-11-20 (under review on that day). OpenReview refused automated reads on
+%%   2026-11-23, so its status is to be re-read by hand before the final upload.
+%% xu2026harness, sankar2026leanguard: arXiv API, read 2026-11-23.
+%% ========================================================================
+
+@misc{anonymous2026denials,
+  author        = {Anonymous},
+  title         = {Do Detailed Guard Denials Help Bypass Guardrails? {E}valuating Runtime Feedback in {DeepSeek} Harness},
+  year          = {2026},
+  howpublished  = {Submission to the International Conference on Learning Representations ({ICLR}) 2027, under review},
+  url           = {https://openreview.net/forum?id=Rc8rbAQ3Hg},
+}
+
+@misc{xu2026harness,
+  author        = {Bowen Xu and Boyu Chen},
+  title         = {What Does a Harness Repair? {F}our Preregistered Studies Around a Longevity-Tuned Language Model},
+  year          = {2026},
+  eprint        = {2610.05533},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  note          = {arXiv:2610.05533v4},
+}
+
+@misc{sankar2026leanguard,
+  author        = {Sreehari Sankar and Debargha Ganguly and Vikash Singh and Mohsen Hariri and Weicong Chen and Yanyan Zhang and Shouren Wang and Wang Yang and Chaoda Song and Alexander Nemecek and Osama Zafar and Idan Davidovich and Yuting Shao and Kai Ye and Biyao Zhang and Xinpeng Li and Joe Stubbs and Erman Ayday and Jing Ma and Vipin Chaudhary},
+  title         = {{LEANGUARD}: {L}ean-Verified Guardrails for Tool-Using Agents},
+  year          = {2026},
+  eprint        = {2611.02332},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  note          = {arXiv:2611.02332},
+}
