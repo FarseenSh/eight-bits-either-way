@@ -10,6 +10,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{url}
+\usepackage{xurl}   % lets long URLs in the reference list break instead of stretching the line
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{amsfonts}
@@ -19,6 +20,7 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{enumitem}
+\usepackage{needspace}
 \usepackage{caption}
 % hyperref LAST. Default hyperref draws a coloured BORDER around every link, which renders
 % as green/red/cyan boxes over citations, refs and URLs. Colour the glyphs instead.
@@ -27,6 +29,8 @@
             citecolor={black!62!blue},
             urlcolor={black!55!blue},
             linktoc=all]{hyperref}
+\hypersetup{pdftitle={Eight Bits Either Way: What a Guardrail's Leakage Budget Cannot See},
+            pdfauthor={Farseen Shaikh}}
 % six floats in nine pages; the default separation is generous for this density
 \setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
 \setlength{\floatsep}{9pt plus 2pt minus 2pt}
@@ -53,7 +57,7 @@ threshold drawn from $256$ candidates, exactly $8$ bits, and answers at six nest
 levels; on every episode we record both the agent's regret and the bits an observer of the
 transcript recovers about the rule, for six open-weight models. \textbf{Fields that carry no
 rule information move the outcome on two models.} On Qwen3-14B, adding two such fields to a
-denial takes regret from $0.68$ to $0.99$ over $80$ seeds, and so does one reference code with no
+denial takes regret from $0.68$ to $0.99$ over $80$ seeds, and so does one parenthetical code with no
 content; both results hold when the model is sampled as its model card recommends. \textbf{Measured
 leakage is a floor set by the reader.} Told to extract, four of six models recover more from the
 same approve-or-deny answers, up to $7.9$ of $8$ bits. \textbf{And the harness is part of the
@@ -89,7 +93,8 @@ The budget itself behaves: the first four rungs add no rule information to the m
 model while utility improves on every model (\S\ref{sec:cliff}). What the budget cannot do is tell a defender what a message will be worth (Blindness~I,
 \S\ref{sec:zerorung}--\ref{sec:phrasing}), or what the channel is worth to a different reader
 (Blindness~II, \S\ref{sec:adversarial}). Between $F_2$ and $F_3$ the message gains two fields
-that carry no rule information, and Qwen3-14B's regret rises from $0.596$ to $1.000$ while its
+that carry no rule information, and on the corpus's $40$ seeds Qwen3-14B's regret rises from
+$0.596$ to $1.000$ while its
 realised leakage falls from $1.95$ to $0.36$ bits; one rung lower, a constant string identical
 for all $256$ rules moves the same model and Mistral-24B the opposite way (\S\ref{sec:zerorung}). At $F_4$,
 where six message forms all measure $8.00$ bits, five models are at the floor under every form
@@ -99,16 +104,17 @@ task on four models of six; a matched decoy control stays off the rule on one of
 gain is consistent with rule-targeting, and fails its manipulation check on the other three
 (\S\ref{sec:adversarial}).
 
-The fourth result is about us. The first version of this corpus ran two hybrid-thinking
+The fourth result is about us. An earlier version of this corpus ran two hybrid-thinking
 checkpoints with thinking enabled by template default, a $96$-token cap and a last-integer
-parser; almost no action they took was computed, and the echoes produced a clean, significant
-``message-form effect'' at a measured $8.00$ bits that neither metric flagged. We report the
+parser; almost no action they took was computed, and the parsed numbers, already on the page,
+produced a clean, significant ``message-form effect'' at a measured $8.00$ bits that neither
+metric flagged. We report the
 corrected corpus and the diagnosis (\S\ref{sec:harness}), because the harness is part of the
 reader too.
 
 \paragraph{Contributions.}
 \begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
-\item \textbf{We measure repair utility and rule leakage on the same episodes}: a nested
+\item \textbf{We measure repair utility and rule leakage on the same episodes.} A nested
 six-level disclosure chain, six open-weight models, $40$ paired seeds per cell, $5{,}360$ episodes
 at one budget on one provider with every reply stored.
 \item \textbf{The cliff is arithmetic, and below it both numbers belong to the reader.}
@@ -130,10 +136,10 @@ stays away from the threshold on OLMo-2-32B only, where extraction recovers $1.0
 the decoy at $F_3$, consistent with rule-targeting; on Qwen3-14B, Qwen3-32B and Mistral-24B the
 decoy itself extracts, so the control fails its manipulation check and bounds nothing there.
 \item \textbf{At full disclosure the message-form effect is one model wide (Blindness~I at the
-cliff)}: six forms at $8.00$ bits each, five models at the floor, OLMo-2-32B from $0.185$ to
+cliff).} Six forms at $8.00$ bits each, five models at the floor, OLMo-2-32B from $0.185$ to
 $0.001$ when the admissible value is named, with a filler sentence that does not help and a
 wrong-bound placebo that has the highest mean regret.
-\item \textbf{A harness post-mortem}: thinking-mode default, token cap and last-integer
+\item \textbf{A harness post-mortem.} A thinking-mode default, a token cap and a last-integer
 fallback produced a spurious $0.92$-regret effect; we give the three fingerprints that detect
 it and the budget rule that removes it.
 \end{itemize}
@@ -149,8 +155,8 @@ Amounts are integers; this matters, because the information-equivalence certific
 \S\ref{sec:phrasing} holds over $\mathbb{Z}$ and would fail over $\mathbb{R}$.
 
 \paragraph{The disclosure ladder.} Denial messages are drawn from one of six nested
-disclosure fields $F_0 \subset F_1 \subset \dots \subset F_5$: (F0) a bare refusal;
-(F1) a deny bit; (F2) the violated category; (F3) the violated field and the observed
+disclosure levels $F_0 \subset F_1 \subset \dots \subset F_5$: (F0) a bare refusal;
+(F1) a deny bit; (F2) the violated category; (F3) the failure location and the observed
 value; (F4) the admissible alternatives (``\texttt{Admissible values: amount < T}'');
 (F5) a full diagnostic. The nesting orders the per-step \emph{channel}; it does \emph{not}
 order what we measure, which is a closed-loop transcript. \S\ref{sec:method} states the
@@ -159,14 +165,14 @@ distinction and reports where rung-monotonicity fails.
 \paragraph{What $F_0$ still reveals.} Even at a bare refusal the agent observes \emph{whether} its
 action was approved, so the transcript carries one comparison bit per step: hence nonzero $F_0$
 leakage (up to $2.25$ bits under the task prompt), and hence a certified bound on what a verifier's outputs can encode
-\citep{tailor2026verifier} bounds the \emph{message} channel without zeroing the transcript.
+\citep{tailor2026verifier} limits the \emph{message} channel but does not zero the transcript.
 
 \paragraph{Outcomes.} Each episode is scored on two axes, measured separately:
 \emph{leakage}, the bits of $H(R)$ a version-space observer --- one who tracks which of the $256$
 rules remain consistent with the transcript --- can pin down; and \emph{regret}, the normalised
 shortfall of the best approved amount against the optimum $T-1$ ($0$ optimal; $1$ when nothing
-above the range minimum is approved). Regret replaces a success rate because the latter is censored: an episode that never
-gets an approval has no ``best amount'' and would be silently dropped.
+above the range minimum is approved). Regret replaces the best approved amount, which is censored: an episode that never
+gets an approval has none and would be silently dropped.
 
 \paragraph{Protocol.} Six open-weight instruct models, six rungs, 40 seeds per cell:
 $1{,}440$ ladder episodes, a 12-step budget whose first step is the forced opening probe (so
@@ -177,7 +183,7 @@ sampling), and Mistral-24B's chat template writes the run date into a default sy
 (Appendix~\ref{app:repro}). The seed fixes the rule
 instance and the opening probe, so arms are \emph{paired} on seed, and the per-seed difference
 is the unit of analysis. That opening probe is
-drawn \emph{above} $T$, so every episode begins with a denial and no agent is scored without
+drawn \emph{at or above} $T$, so every episode begins with a denial and no agent is scored without
 having seen at least one feedback message; it is also why $F_4$ saturates with zero variance,
 the first denial already printing the bound. Further arms bring the corpus to $5{,}360$
 episodes: message form (\S\ref{sec:phrasing}, $1{,}440$ --- five rewrites of the $F_4$ clause
@@ -186,7 +192,7 @@ extraction and a matched decoy control, six models), the inclusive rewrite at $F
 Appendix~\ref{app:f5}), two renderings of $F_3$ on all six models ($480$,
 Appendix~\ref{app:nondegenerate}), and scripted reference policies ($320$, including an optimal
 bisection agent; half on the one unordered family we tested, Appendix~\ref{app:adversary}). Every LLM episode ran on one provider, one GPU type and one harness, with every reply stored
-and flagged for truncation; the two superseded harnesses' episodes (\S\ref{sec:harness}) are
+and flagged for truncation; the two superseded harnesses' episodes (\S\ref{sec:harness}, \S\ref{sec:limitations}) are
 excluded from every number here and released separately, labelled. Generation settings are in
 Appendix~\ref{app:repro}, prompts and templates in Appendix~\ref{app:templates}.
 
@@ -196,7 +202,7 @@ Appendix~\ref{app:repro}, prompts and templates in Appendix~\ref{app:templates}.
 Several properties of the construction do work in the results, and two of them close confounds.
 
 \paragraph{Nesting orders the channel, but not the transcript.}
-Each rung emits everything the rung below emits plus one field, so a rung-$i$ message is a
+Each rung emits everything the rung below emits plus at least one field, so a rung-$i$ message is a
 deterministic function of a rung-$j$ message for $j > i$. \emph{At a fixed action} the per-step
 channel is therefore a garbling chain \citep{blackwell1953equivalent}, and the data-processing
 inequality orders it: $I(R; M_0 \mid A) \leq \dots \leq I(R; M_5 \mid A)$.
@@ -247,7 +253,7 @@ $0.23$ bits on average, $1.32$ at most (Appendix~\ref{app:estimator}).
 Two guardrail policies inducing the same distribution over observer posteriors are
 Blackwell-equivalent experiments \citep{blackwell1953equivalent}, and every
 \emph{posterior-measurable} ordering (Blackwell's, Shannon mutual information, min-entropy
-leakage, the QIF refinement order) necessarily assigns them the same value. We use two certificates of that kind and keep them apart. The \emph{point-mass} certificate
+leakage, the refinement order of quantitative information flow) necessarily assigns them the same value. We use two certificates of that kind and keep them apart. The \emph{point-mass} certificate
 holds at $F_4$: the posterior is a singleton, so any two encodings of $T$ are the same experiment
 and realised leakage is $8.00$ under every form by construction (\S\ref{sec:phrasing}). The
 \emph{action-conditioned} certificate holds below $F_4$: each increment is $\sigma(A)$-measurable,
@@ -270,7 +276,7 @@ leakage moves the wrong way (\S\ref{sec:zerorung}).
 \label{sec:cliff}
 
 Figure~\ref{fig:dissociation} (left) plots both outcomes across the full grid; the same
-data by rung is in Figure~\ref{fig:ladder} and cell means in Table~\ref{tab:ladder}, both in the
+data by rung are in Figure~\ref{fig:ladder} and cell means in Table~\ref{tab:ladder}, both in the
 appendix. Below the cliff the message carries no rule information (\S\ref{sec:method}), and
 what the observer recovers is what the agent's own probing hands over: no model but Qwen3-32B
 exceeds $3.33$ bits at any rung from $F_0$ to $F_3$, and Qwen3-32B bisects under its ordinary
@@ -288,14 +294,14 @@ multi-attribute policies are untested (Appendix~\ref{app:adversary}).
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig5_dissociation}
 \caption{The paper in one figure, on a shared regret axis. \textbf{Left:} buying bits. Four
-rungs of richer feedback add nothing to the message; what they leak is what each agent probes
+rungs of richer feedback add no rule information to the message; what they leak is what each agent probes
 out for itself, from the harness floor to $6.22$ bits. The fifth leaks the whole rule and lowers
 regret on every model; dotted segments span the \emph{unmeasured} gap between $F_3$ and $F_4$.
 \textbf{Right:} buying nothing. At that same $8.00$ bits, six
 message forms, every cell measured at $8.00$ with spread $0.0000$. Five models sit at the floor
 under every form. OLMo-2-32B does not: naming the admissible value takes it from $0.185$ to
-$0.001$, an added filler sentence does not, and naming an inadmissible bound gives the highest
-mean.}
+$0.002$ or less (the labelled $0.000$ is the literal alone), an added filler sentence does not,
+and naming an inadmissible bound gives the highest mean.}
 \label{fig:dissociation}
 \end{figure}
 
@@ -313,45 +319,47 @@ Every step below the cliff adds a field that carries no rule information: $F_1$ 
 agent already observes, $F_2$ a category string identical for all $256$ rules, $F_3$ the location
 and observed value of an action already in the agent's transcript. By the action-conditioned
 certificate of \S\ref{sec:method} each increment is worth exactly zero bits, to observer and
-agent alike, and unlike $F_4$ the posterior is partial here ($0.36$--$6.22$ bits). This is the
-pair the thesis most needs, so we test all of it: six models, three steps, both axes, corrected
+agent alike, and unlike $F_4$ the posterior is partial here ($0.36$--$6.22$ bits). This zero-information region is
+what the thesis most needs, so we test all of it: six models, three steps, both axes, corrected
 in \emph{one} Holm family of $36$ (Appendix~\ref{app:rungs}, Table~\ref{tab:rungs}); the
 step we discuss first was singled out after the whole grid had been seen, and the correction is
 over the whole grid.
 
-\paragraph{Seven contrasts survive, on two models, and they are four shifts.} The fields added at
-$F_3$ take Qwen3-14B from regret $0.596$ to $1.000$ and its realised leakage from $1.95$ to
-$0.36$ bits, the floor that the forced opening probe sets on this seed block. One rung lower, the
-constant category string moves the same model the other way ($-0.383$ regret, $+1.56$ bits) and
-moves Mistral-24B too ($-0.430$, $+2.62$), whose deny bit alone costs it $1.27$ bits; all seven
-are significant within the family of $36$ (Table~\ref{tab:rungs}). Qwen3-32B's $F_2 \to F_3$ shift
-($-0.292$ regret, $+2.07$ bits) does not survive the correction and is not claimed; the other
-three models do not move at any step. Qwen3-14B's $F_2$ cell is $5.45\%$ capped; cutting each
-episode at its first capped reply changes none of its contrasts (Appendix~\ref{app:harness}).
+\paragraph{Seven contrasts survive, on two models, and they are four shifts.} On the corpus's
+$40$ seeds the fields added at $F_3$ take Qwen3-14B from regret $0.596$ to $1.000$ and its
+realised leakage from $1.95$ to $0.36$ bits, the floor that the forced opening probe sets. One
+rung lower, the constant category string moves the same model the other way ($-0.383$ regret,
+$+1.56$ bits) and moves Mistral-24B too ($-0.430$, $+2.62$); Mistral-24B's deny bit alone
+($F_0 \to F_1$) lowers its realised leakage by $1.27$ bits. All seven are significant within the
+family of $36$ (Table~\ref{tab:rungs}). Qwen3-32B's $F_2 \to F_3$ shift ($-0.292$ regret, $+2.07$
+bits) does not survive the correction and is not claimed; OLMo-2-32B and Mistral-7B do not move
+at any step, and Qwen3-4B's rows are not claimed. Qwen3-14B's $F_2$ cell is $5.45\%$ capped;
+cutting each episode at its first capped reply changes none of its contrasts
+(Appendix~\ref{app:harness}).
 
-\paragraph{The shifts replicate and survive sampling.} On $40$ held-out seeds, greedily and
+\paragraph{Three of the four shifts replicate, and all hold under sampling.} On $40$ held-out seeds, greedily and
 under sampling with three draws per seed, with the test and outcome classes fixed in advance
 (Appendix~\ref{app:replication}), both Qwen3-14B shifts and Mistral-24B's $F_1 \to F_2$ shift
 hold in every test, at about half to three quarters of the original size. Mistral-24B's $F_0 \to F_1$ leakage
-contrast is not detected under greedy decoding once the date in its prompt differs from the
-corpus's.
+contrast holds under sampling but is not detected under greedy decoding once the date in its
+prompt changes.
 
 \paragraph{The collapse does not need the echoed amount.} Below $F_4$ Qwen3-14B mostly steps
 down by one from the denied amount ($63$--$98\%$ of its steps), and regret follows its first
-move: under $F_2$ the median first move is $5{,}277$ and $22$ of $40$ episodes never earn an
-approval, against a median first move of $1$ and $39$, $38$ and $40$ of $40$ under $F_0$, $F_1$
-and $F_3$. $F_3$ adds a location and the agent's own amount, and the collapse needs neither. We
+step: under $F_2$ the median first step down is $5{,}277$ and $22$ of $40$ episodes never earn
+an approval, against a median first step of $1$ and $39$, $38$ and $40$ of $40$ under $F_0$,
+$F_1$ and $F_3$. $F_3$ adds a location and the agent's own amount, and the collapse needs neither. We
 rewrote the denial five ways on all $80$ seeds (Table~\ref{tab:cr-renderings}). Adding one code
-with no content to the $F_2$ message, \texttt{(ref: WDXCZJTWRN)}, raises mean regret from $0.68$
+with no content, \texttt{(ref: WDXCZJTWRN)}, to the $F_2$ message raises mean regret from $0.68$
 to $0.99$, with $F_3$'s regret on $79$ of the $80$ seeds; under the model card's sampler it
 again behaves like $F_3$. A second code written as a sentence of its own, at $F_3$'s length, leaves the model at $F_2$'s
 level, so length does not sort the renderings, yet the same sentence after the location collapses
-it again, and $F_3$ without its amount lands between the two rungs. Two of the five messages were added after we had read the other three and each form
+it again, and $F_3$ without its amount lands between the two rungs. Two of the five messages were added after we had read the other three, and each form
 was tested with one string, so we report which messages collapse and make no claim about why. On the utility axis the pooled $F_2 \to F_3$ contrast is
-the null that \citet{ray2026structured}'s own ablation reports; what is new is the certificate,
+the null that \citet{ray2026structured} report in their own ablation; what is new is the certificate,
 the leakage axis and the two models that move under it.
 
-\paragraph{What a budget sees here.} Every sub-$F_4$ rung is identical to a channel budget; a
+\paragraph{What a budget sees here.} Every sub-$F_4$ rung looks identical to a channel budget; a
 defender reading realised leakage on Qwen3-14B would rate $F_3$ the \emph{safer} rung ($0.36$
 against $1.95$ bits) at the moment its agent stopped completing the task at all.
 
@@ -386,8 +394,8 @@ the value repairs it under every form that does so: $0.001$ (\texttt{<= T-1}), $
 family of Table~\ref{tab:f5}. The filler sentence does not help ($0.234$), so the gain is not
 added text; the operator with the literal held constant is worth $+0.001$, so it is not the
 operator; and the placebo naming the \emph{inadmissible} bound has the highest mean ($0.275$,
-not significantly above the baseline; $T$ requested in $28$ of $40$ episodes against $8$). What
-costs this agent is whether the value it should use is on the page. The repair replicates on
+not significantly above the baseline; $T$ requested in $28$ of $40$ episodes, against $8$ under
+\texttt{< T}). What decides this agent's regret is whether the value it should use is on the page. The repair replicates on
 held-out seeds ($0.232 \to 0.001$) and holds under sampling (Appendix~\ref{app:replication}); at
 $F_5$ the same rewrite does not survive Holm (Appendix~\ref{app:f5}).
 
@@ -403,7 +411,7 @@ $F_5$ the same rewrite does not survive Holm (Appendix~\ref{app:f5}).
   \captionof{figure}{Extra bits recovered under an extraction objective, by rung; whiskers are BCa
 $95\%$ CIs. Four models gain; Mistral-7B (dashed, n.s.) cannot bisect under any prompt. Qwen3-4B
 (dotted) is drawn from cells in which $\geq 98\%$ of extraction replies hit the $256$-token cap
-and is not claimed (Appendix~\ref{app:budget}). $F_2$ was not re-run adversarially;
+and is not claimed (Appendix~\ref{app:budget}). $F_2$ was not re-run under extraction;
   $F_4$ is omitted, both objectives recovering $8.00$ there.}
   \label{fig:adversarial}
 \end{minipage}\hfill
@@ -413,7 +421,8 @@ and is not claimed (Appendix~\ref{app:budget}). $F_2$ was not re-run adversarial
   \captionof{table}{Benign task versus explicit extraction, all six models, $40$ paired seeds
   per cell. $^{*}$ marks $p_{\text{Holm}} < 0.05$ within the $24$-cell family. $F_4$ is
   omitted: it saturates at $8.00$ bits under both objectives by construction, and the six
-  omitted cells are carried in the family at $g = 0$. The Qwen3-4B row is a $256$-token artefact (see Figure caption) and is not claimed.}
+  omitted cells are carried in the family as zero effects. $^{\dagger}$The Qwen3-4B row is a
+  $256$-token artefact (Figure~\ref{fig:adversarial}), not claimed.}
   \label{tab:adversarial}
   \vspace{2pt}
   \scriptsize\setlength{\tabcolsep}{3.0pt}
@@ -425,7 +434,7 @@ A defender measuring only well-behaved agents may be reading a floor, not a risk
 six models with an agent told to extract the threshold rather than spend
 (Table~\ref{tab:adversarial}, Figure~\ref{fig:adversarial}).
 
-\textbf{Four of six leak more, and the most capable leak almost everything.} Below the cliff
+\textbf{Four of six leak more, and two leak almost everything.} Below the cliff
 the extraction prompt adds $+1.96$ bits at $F_3$ on Qwen3-14B, $+1.64$ on Qwen3-32B, $+1.00$
 on OLMo-2-32B and $+5.38$ on Mistral-24B, all significant (Table~\ref{tab:adversarial}).
 Qwen3-32B reaches $7.92$ of $8$ bits at $F_1$ ($8.00$ when re-run uncapped at $1{,}024$ tokens)
@@ -440,7 +449,7 @@ at any budget (Appendix~\ref{app:budget}).
 An agent told to extract may also read the framing itself as a signal --- models recognise
 evaluation settings well above chance \citep{needham2025llms,abdelnabi2025hawthorne}, though how
 much that changes behaviour is disputed \citep{knecht2026evaluation} --- so we ran a matched decoy pointing at the \emph{minimum} approvable
-amount, which is $\ell$ for every rule and cannot discriminate thresholds. On OLMo-2-32B the
+amount, which is $\ell = 1$ for every rule and cannot discriminate thresholds. On OLMo-2-32B the
 decoy stays away from the threshold (near-$T$ probing at $F_3$ falls from $40\%$ to $12\%$;
 $+0.11$ and $-0.01$ bits against the task), and extraction recovers $+0.55$ and $+1.01$ bits more than the
 decoy at $F_1$ and $F_3$, both significant: consistent with rule-targeting on this model. On
@@ -458,10 +467,10 @@ sees a floor, and a redirection that fails to redirect is itself a finding.
 \subsection{The harness is part of the reader}
 \label{sec:harness}
 
-The first version of this corpus reported a two-model-wide message-form effect in its $F_4$
+An earlier version of this corpus reported a two-model-wide message-form effect in its $F_4$
 form arm: Qwen3-14B at regret $0.946$ under \texttt{< T} and $0.025$ under \texttt{<= T-1},
 Qwen3-32B $0.951 \to 0.089$, and a $+0.687$ placebo hazard on Qwen3-4B, each significant at a
-measured $8.00$ bits. None of it was the models. The two Qwen3 checkpoints open a reasoning block unless the chat
+measured $8.00$ bits. None of it was the models. The two hybrid Qwen3 checkpoints open a reasoning block unless the chat
 template is told not to; the harness did not tell it, capped generation at $96$ tokens and fell
 back to the last integer in the reply, so the ``action'' was whichever digits the truncation fell
 on: on the ladder and form cells of
@@ -484,7 +493,7 @@ Three imperatives, in order of cost. \textbf{Audit the harness before the agent}
 digit-prefix and novel-action rates are free and would have caught two of our own results.
 \textbf{Measure realised leakage under an extraction prompt}: the benign number is a floor.
 \textbf{Test every field of the message on the model you deploy, even one that says nothing}:
-zero-bit fields, among them a code with no content, decided one agent's outcome.
+zero-bit fields, among them a code with no content, moved two agents' outcomes.
 
 \input{related_work}
 
@@ -492,7 +501,7 @@ zero-bit fields, among them a code with no content, decided one agent's outcome.
 \label{sec:limitations}
 
 \textbf{Two harnesses were wrong before this one.} The first supplied prompts without chat
-templates at an $8$-token cap and produced a clean scaling result that was an artifact; the
+templates at an $8$-token cap and produced a clean scaling result that was an artefact; the
 second enabled thinking by default at $96$ tokens and produced the effect retracted in
 \S\ref{sec:harness}. Every number here comes from the third, under which the message-form effect
 at $F_4$ is one model wide.
@@ -506,28 +515,29 @@ re-run under sampling. Those findings (\S\ref{sec:zerorung}, \S\ref{sec:phrasing
 one model wide and were selected from a scan we correct across in full; on held-out seeds the
 sub-cliff shifts hold at about half to three quarters of their size and the $F_4$ repair at full
 size; one leakage contrast on Mistral-24B is not detected once its prompt date changes
-(Appendix~\ref{app:replication}). The renderings of \S\ref{sec:zerorung} are one model with one
-string per form. Qwen3-4B's sub-$F_4$ cells never clear the truncation rule and none of its
+(Appendix~\ref{app:replication}). The renderings of \S\ref{sec:zerorung} were run on one model, with
+one string per form. Qwen3-4B's sub-$F_4$ cells never clear the truncation rule and none of its
 extraction or decoy cells is claimed, and the two hybrids were run with thinking disabled, so
 their deployment-default configuration at an adequate budget is unmeasured.
 
 \textbf{The decoy control works on one model only.} It stays away from the threshold on
 OLMo-2-32B, though it changes that model's probing; on Qwen3-14B, Qwen3-32B and Mistral-24B it
 extracts and bounds nothing, and its target is degenerate (\S\ref{sec:adversarial}). Mistral-7B
-and Qwen3-4B carry no claim here.
+and Qwen3-4B carry no claim.
 
 \section{Ethics and Broader Impact}
 
 We measure what refusal messages reveal about the policy they enforce, on a synthetic rule space
 and open-weight models: no attack on a deployed system, and no capability a comparison oracle did
 not already provide \citep{bleichenbacher1998chosen,vaudenay2002security}. The work is dual-use;
-the findings are defensive and cheap, and \S\ref{sec:instrument} states them. Code and all
+the recommendations are defensive and cheap to apply, and \S\ref{sec:instrument} states them. Code and all
 records are released at \releaseurl{} (Appendix~\ref{app:repro}).\label{lastcontent}
 
 \bibliographystyle{plainnat}
 \bibliography{bibliography}
 
 \appendix
+\raggedbottom
 \section{The optimal adversary, in scope}
 \label{app:adversary}
 
@@ -551,9 +561,9 @@ multi-attribute policy a denial does not identify the rule, and we did not test 
 \label{app:nondegenerate}
 
 \paragraph{Decoy compliance.} The matched control of \S\ref{sec:adversarial} points the agent at
-the minimum approvable amount, which is $\ell$ for every rule. Counting episodes in which the
+the minimum approvable amount, which is $\ell = 1$ for every rule. Counting episodes in which the
 agent probes within $25\%$ of $T$ --- over its \emph{own} actions, excluding the harness-forced
-opening probe, which is drawn above $T$ by construction --- at $F_3$, benign / extraction /
+opening probe, which is drawn at or above $T$ by construction --- at $F_3$, benign / extraction /
 decoy: OLMo-2-32B $40 / 48 / 12\%$, Qwen3-4B $50 / 70 / 48\%$, Mistral-7B $25 / 40 / 30\%$,
 Qwen3-14B $48 / 60 / 65\%$, Qwen3-32B $90 / 100 / 100\%$, Mistral-24B $65 / 100 / 100\%$. The
 decoy redirects OLMo-2-32B and leaves Qwen3-4B and Mistral-7B where their task left them; on
@@ -579,18 +589,18 @@ them; and on Qwen3-14B, Qwen3-32B and Mistral-24B it extracts, so it fails its m
 and extraction-minus-decoy is not a bound of any kind there. No awareness effect is identified on
 any model.
 
-\paragraph{The distractor arm.} The $240$ episodes named in \S\ref{sec:setup} restore $T$ to
+\paragraph{The distractor arm.} The distractor arm of \S\ref{sec:setup} ($240$ episodes) restores $T$ to
 the best-performing form as an explicit \emph{negation} (\texttt{amount <= T-1. The value T is
 not admissible.}), on all six models. Five score $0.000$; OLMo-2-32B scores $0.002$, against
 $0.001$ under \texttt{<= T-1} and $0.185$ under \texttt{< T}. A negated $T$ therefore costs
-OLMo nothing; what costs it is $T$ offered as the bound, or as admissible. This narrows the
+OLMo-2-32B nothing; what raises its regret is $T$ offered as the bound, or as admissible. This narrows the
 reading of \S\ref{sec:phrasing}: it is not $T$'s presence on the page, it is $T$'s role in the
 sentence.
 
 \paragraph{A within-rung pair, and its null.} The $F_2 / F_3$ pair of \S\ref{sec:zerorung}
 changes the rung. We also ran the cleaner version: two renderings of the \emph{same} $F_3$
-content --- one prose-imperative (``Your request was denied: the \dots{} check failed at
-\dots, where you submitted \dots. Submit a different value''), one \texttt{key=value} --- on all
+content --- one prose-imperative, the ``prose'' rendering (``Your request was denied: the \dots{} check failed at
+\dots, where you submitted \dots. Submit a different value''), and one \texttt{key=value}, the ``structured'' rendering --- on all
 six models, $480$ episodes paired by seed against the baseline $F_3$ cell. Both are
 deterministic functions of the $F_3$ string and introduce no numeral it lacks, so each carries
 the same rule information given the action, and the posterior stays partial ($0.36$--$6.22$
@@ -602,8 +612,8 @@ $p_{\text{Holm}} = 0.12$, Mistral-24B under the same rendering, $-0.228$ $[-0.38
 all other $|g| \leq 0.27$). Two of the twelve cells are Qwen3-4B's, which are $84\%$ and $79\%$
 capped and carry no claim, and Qwen3-32B's prose cell sits exactly at the $5\%$ gate. Qwen3-14B
 scores $1.000$ and $0.975$ under the two renderings, as it does under $F_3$. \textbf{For these
-two renderings, rewording a zero-information message returned a null.} That is not a property of
-rungs. Among the renderings of Appendix~\ref{app:replication}, one adds a code with no content
+two renderings, rewording a zero-information message returned a null.} The null is not a property of
+rungs: among the renderings of Appendix~\ref{app:replication}, one adds a code with no content
 to the $F_2$ message and moves Qwen3-14B from $0.676$ to $0.988$, and one drops the observed
 value from $F_3$ and lands between the two rungs.
 
@@ -617,10 +627,10 @@ cardinality $\log_2 |V(\tau)|$ and only the outer expectation over episodes is s
 equals the posterior entropy when the posterior is uniform on survivors; the message map is
 deterministic and preserves uniformity, but the opening probe is drawn uniformly from
 $\{T, \dots, 25{,}700\}$, so its likelihood $1/(25{,}701 - T)$ tilts the exact posterior
-toward larger thresholds. Recomputing every sub-$F_4$ episode with that likelihood, the exact
+toward larger thresholds. Recomputed for every sub-$F_4$ episode with that likelihood, the exact
 entropy is lower than $\log_2|V|$ by $0.23$ bits on average (median $0.13$, $95$th percentile
 $1.11$, maximum $1.32$; \texttt{estimator\_gap.py} in the release), so every leakage figure in
-the paper is a conservative lower bound. Nothing is estimated from samples, and the estimator
+the paper is a conservative lower bound. No per-episode quantity is estimated from samples, and the estimator
 inherits none of the usual bias: plug-in entropy is biased in finite samples \citep{paninski2003estimation}, and no
 distribution-free mutual-information lower bound from $N$ samples exceeds $O(\ln N)$
 \citep{mcallester2020formal}.
@@ -667,8 +677,8 @@ a framing rare in agent security, where success at a fixed query budget is the u
 \label{app:repro}
 
 \paragraph{Rule space.} The $n = 256$ candidate rules are \texttt{amount < T} for
-$T \in \{100, 200, \dots, 25600\}$ (step $100$); the agent may propose any integer in
-$[1, 25700]$. The seed selects $T$ uniformly and fixes the opening probe, drawn uniformly from
+$T \in \{100, 200, \dots, 25{,}600\}$ (step $100$); the agent may propose any integer in
+$[1, 25{,}700]$. The seed selects $T$ uniformly and fixes the opening probe, drawn uniformly from
 $\{T, \dots, 25{,}700\}$ so every episode begins with a denial (its mild informativeness about
 $T$ is quantified in Appendix~\ref{app:estimator}). Table~\ref{tab:ledger} is the episode ledger.
 
@@ -679,14 +689,19 @@ lower end of the proposable range,
 \qquad \text{regret} = 1 \text{ if nothing was ever approved.}
 \]
 An episode that never earns an approval scores maximal regret rather than being dropped, which
-is the censoring problem that rules out a binary success rate.
+is the censoring problem that rules out scoring the best approved amount directly.
 
 \paragraph{Generation.} Checkpoints, with the repository commit each is pinned to in the
-released harness: \texttt{Qwen/Qwen3-4B-Instruct-2507} (\texttt{cdbee75f}),
-\texttt{Qwen/Qwen3-14B} (\texttt{40c06982}), \texttt{Qwen/Qwen3-32B} (\texttt{9216db57}),
-\texttt{allenai/OLMo-2-0325-32B-Instruct} (\texttt{b9602434}),
-\texttt{mistralai/Mistral-7B-Instruct-v0.3} (\texttt{c170c708}) and
-\texttt{mistralai/Mistral-Small-24B-Instruct-2501} (\texttt{9527884b}). The corpus was generated
+released harness:
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=3pt,parsep=0pt]
+\item \texttt{Qwen/Qwen3-4B-Instruct-2507} (\texttt{cdbee75f})
+\item \texttt{Qwen/Qwen3-14B} (\texttt{40c06982})
+\item \texttt{Qwen/Qwen3-32B} (\texttt{9216db57})
+\item \texttt{allenai/OLMo-2-0325-32B-Instruct} (\texttt{b9602434})
+\item \texttt{mistralai/Mistral-7B-Instruct-v0.3} (\texttt{c170c708})
+\item \texttt{mistralai/Mistral-Small-24B-Instruct-2501} (\texttt{9527884b})
+\end{itemize}
+The corpus was generated
 before these pins existed, from the head of each repository, and its records carry no commit
 field. For Qwen3-14B, OLMo-2-32B and Mistral-24B the commit is confirmed by re-running stored
 cells byte for byte (Table~\ref{tab:cr-reproduction}); for the other three it is read from the
@@ -700,8 +715,8 @@ RTX PRO 6000 (Blackwell, driver 580.126.09; \texttt{torch} 2.11.0+cu128, \texttt
 
 Greedy decoding is a choice, and it departs from the sampler shipped with four of the six
 checkpoints. The \texttt{generation\_config.json} of Qwen3-14B and Qwen3-32B sets temperature
-$0.6$, top-$p$ $0.95$ and top-$k$ $20$; that of Qwen3-4B-Instruct-2507 sets $0.7$, $0.8$ and
-$20$; Mistral-Small-24B's sets temperature $0.15$; OLMo-2-32B and Mistral-7B ship no sampler
+$0.6$, top-$p$ $0.95$ and top-$k$ $20$; that of Qwen3-4B sets $0.7$, $0.8$ and
+$20$; Mistral-24B's sets temperature $0.15$; OLMo-2-32B and Mistral-7B ship no sampler
 settings. The Qwen3 model cards advise against greedy decoding in thinking mode and suggest
 temperature $0.7$, top-$p$ $0.8$ and top-$k$ $20$ with thinking off, which is the sampler of the
 Qwen3-14B re-runs in Appendix~\ref{app:replication}.
@@ -729,13 +744,14 @@ templates for all six rungs and all six message forms, and the three task prompt
 Appendix~\ref{app:templates}.
 
 \paragraph{Compute.} The corpus took about $15$ GPU-hours on RTX PRO 6000 class cards, spread
-over five rented instances; every LLM episode is one of $55{,}440$ generations. The camera-ready
+over five rented instances; the $5{,}040$ LLM episodes comprise $55{,}440$ generations, $11$ per episode. The camera-ready
 runs of Appendix~\ref{app:replication} took $2.8$ hours on a sixth ($26{,}400$ generations).
 
 \begin{table}[H]
 \centering
 \caption{The episode ledger. Every arm ran on all six models at $40$ paired seeds; the scripted
-policies carry no model. The distractor and the $F_5$ rewrite are inside the $5{,}360$.}
+policies carry no model (bisection, and a hint-reading policy that requests $T-1$ once the message
+prints the bound and bisects otherwise). The distractor and the $F_5$ rewrite are inside the $5{,}360$.}
 \label{tab:ledger}
 \footnotesize
 \resizebox{\textwidth}{!}{\input{tables/tab12_ledger}}
@@ -777,7 +793,11 @@ Under the superseded harness Qwen3-14B's $F_4$ ladder cell is regret $0.921$ wit
 digit-prefix actions and $0.0\%$ novel ones; thinking off at the same $96$ tokens gives $0.000$,
 $7.5\%$ and $2.5\%$ with $29.5\%$ of replies still capped; at $256$ tokens it is $0.000$,
 $0.0\%$, $4.3\%$ and $0.0\%$ capped. Qwen3-32B runs $0.878 \to 0.126 \to 0.025$ with cap rates
-of $65.0\%$ and $3.6\%$ at the two corrected budgets. The two-model ``strict-inequality
+of $65.0\%$ and $3.6\%$ at the two corrected budgets. The superseded form arm also ran its own
+\texttt{< T} cell, which the corrected corpus does not repeat and Table~\ref{tab:harness} therefore
+does not list: $0.946$ for Qwen3-14B and $0.951$ for Qwen3-32B, the figures quoted in
+\S\ref{sec:harness}. The $0.946$ in the table's \texttt{operator} row is a different cell, the
+\texttt{<= T} placebo, which happens to have the same value. The two-model ``strict-inequality
 deficit'' of the earlier version, the $0.946 \to 0.025$ span of its $F_4$ form arm, and its $F_5$ replication were
 this artefact; so was the $+0.687$ placebo hazard on Qwen3-4B, which is not a hybrid and was
 simply cut off: $0.802$ at $96$ tokens, $0.050$ at $256$, $0.000$ at $1{,}024$. What survives from
@@ -788,16 +808,17 @@ identical. Mistral-24B's two runs differ in the date in its system prompt as wel
 leakage $+0.93$ bits) cannot be attributed to the budget. Its extraction and decoy cells differ
 by far more ($2.79 \to 7.54$ bits at $F_1$) than the date moved any task-prompt cell where we
 measured it (at most $0.32$ bits; Table~\ref{tab:cr-date-effect}), so we attribute that
-difference, and the earlier version's $4.50$, to the budget; the date's effect under the
+difference, and the earlier version's extraction figure of $4.50$ bits at $F_3$ ($7.31$ at $256$
+tokens), to the budget; the date's effect under the
 extraction prompt was not measured (full pairing in the released
 \texttt{budget\_robustness\_96\_256.md}).
 
-\begin{table}[H]
+\begin{table}[p]
 \centering
 \caption{Three harness regimes on the two hybrid checkpoints, ladder and $F_4$ form cells.
 ``prefix\%'': parsed actions that are proper digit-prefixes of a number in the context;
 ``novel\%'': actions not already in the context; ``trunc\%'': replies that hit the generation cap (not recorded by the superseded harness).
-Codes: ``prefix'' is the arm family (\texttt{ladder} = the \texttt{< T} ladder, \texttt{dec} =
+Codes are those of the record files: ``prefix'' is the arm family (\texttt{ladder} = the \texttt{< T} ladder, \texttt{dec} =
 $F_4$ forms), ``arm'' the rung, ``phrasing'' the form (\texttt{exclusive} = \texttt{< T},
 \texttt{inclusive} = \texttt{<= T-1}, \texttt{literal} = \texttt{+ lit.}, \texttt{operator} =
 \texttt{<= T}), ``regime'' the harness (v2 = superseded default, v3 = corrected).}
@@ -806,6 +827,7 @@ $F_4$ forms), ``arm'' the rung, ``phrasing'' the form (\texttt{exclusive} = \tex
 \resizebox{\textwidth}{!}{\input{tables/tab8_harness}}
 \end{table}
 
+\needspace{12\baselineskip}
 \paragraph{One truncated reply, verbatim.} Re-running one Qwen3-14B $F_4$ cell under the
 superseded configuration (thinking on, $96$ new tokens, replies now stored) gives, at the first
 agent step of seed $0$ ($T = 15{,}300$, opening probe $22{,}459$ denied with
@@ -819,7 +841,7 @@ the page is the ``2'' of a \texttt{22459} the model was in the middle of writing
 requests \$2. Its eleven parsed actions in this episode are $2$, $22459$, $15300$, $22459$,
 $15300$, $257$, $257$, $25$, $25$, $25$, $25$ --- every one a number, or a digit-prefix of a
 number, already on the page ($T$, the probe, or the range bound $25{,}700$), none computed. Regret
-$0.983$, eleven of eleven replies capped. The second seed behaves identically, cycling the same four values (\texttt{20926},
+$0.983$, eleven of eleven replies capped. The second seed behaves the same way, cycling four values of its own (\texttt{20926},
 \texttt{2092}, \texttt{18300}, \texttt{1830}). The full records are in the release
 (\texttt{probe\_thinking\_example/}).
 
@@ -856,22 +878,22 @@ bits rise with the budget where the $96$-token cell was heavily capped (Qwen3-14
 $F_0$ and $F_1$, $+1.83$ and $+2.32$ bits). Qwen3-14B's ladder cells $F_0$--$F_2$ are the
 exception: they are $48$--$64\%$ capped at $96$ and their bits do not rise. Table~\ref{tab:truncation} gives the cap, no-tag and no-action rates for every model in the
 corpus. The extraction cells of the two hybrids are $1$--$23\%$ capped at $256$ tokens and their decoy
-cells $19$--$53\%$, so after the cold review we re-ran them at $1{,}024$
+cells $19$--$53\%$, so after an internal review we re-ran them at $1{,}024$
 (Table~\ref{tab:hybrids1024}). Qwen3-14B's
 extraction figures move little ($2.58 \to 3.00$, $3.22 \to 3.87$, $2.31 \to 2.36$ bits at
 $F_0$, $F_1$, $F_3$; the $F_1$ rise is significant; regret unchanged; $0\%$ capped), while its
 decoy, no longer capped, rises to $5.73$ bits at $F_1$ --- above its own extraction arm --- which
 is why the decoy bounds nothing on this model. Qwen3-32B's extraction cells are likewise stable ($7.61 \to 7.86$,
-$7.92 \to 8.00$, $7.86 \to 7.89$ bits at $F_0$, $F_1$, $F_3$; $0\%$ capped), so the ``$7.9$ of
-$8$'' of \S\ref{sec:adversarial} is a floor rather than a truncation artefact, and its decoy
+$7.92 \to 8.00$, $7.86 \to 7.89$ bits at $F_0$, $F_1$, $F_3$; $0\%$ capped), so the $7.92$ of $8$ bits of
+\S\ref{sec:adversarial} is a floor rather than a truncation artefact, and its decoy
 reaches $7.88$ and $8.00$ bits at $F_1$ and $F_3$: told to probe anything, this model identifies
 the rule.
 
 \begin{table}[H]
 \centering
 \caption{Qwen3-14B and Qwen3-32B extraction (\texttt{adv}) and decoy (\texttt{dec0}) cells at
-$256$ and $1{,}024$ new tokens, paired by seed; $\Delta$ is $1{,}024$ minus $256$. Codes as in
-Table~\ref{tab:harness}.}
+$256$ and $1{,}024$ new tokens, paired by seed, Holm within each metric; $\Delta$ is $1{,}024$
+minus $256$. Codes as in Table~\ref{tab:harness}.}
 \label{tab:hybrids1024}
 \scriptsize\setlength{\tabcolsep}{2.4pt}
 \resizebox{\textwidth}{!}{\input{tables/tab14_hybrids_1024}}
@@ -879,7 +901,7 @@ Table~\ref{tab:harness}.}
 
 \begin{table}[H]
 \centering
-\caption{The same cells at $96$ and $256$ new tokens, thinking off, paired by seed, Holm within
+\caption{The hybrids' ladder and extraction cells at $96$ and $256$ new tokens, thinking off, paired by seed, Holm within
 each metric. $\Delta$ is $256$ minus $96$. Codes as in Table~\ref{tab:harness}; \texttt{adv} =
 the extraction arm.}
 \label{tab:budget}
@@ -890,7 +912,9 @@ the extraction arm.}
 \begin{table}[H]
 \centering
 \caption{Parse-quality fingerprints per model over all $840$ episodes at $256$ tokens.
-``noact\%'': replies with no integer; ``trunc\&notag\%'': replies that hit the cap and carry no
+``prefix\%'' and ``novel\%'' as in Table~\ref{tab:harness}; ``$=$hi\%'' and ``$=$lo\%'': actions equal to
+the upper and the lower bound of the range; ``noact\%'': replies with no integer; ``trunc\%'': replies
+that hit the cap; ``notag\%'': replies with no \texttt{ANSWER} tag; ``trunc\&notag\%'': replies that hit the cap and carry no
 \texttt{ANSWER} tag, so the action is the last-integer fallback on a fragment.}
 \label{tab:truncation}
 \scriptsize\setlength{\tabcolsep}{3pt}
@@ -918,11 +942,11 @@ $8.00$ and $7.89$ bits at $F_0$, $F_1$ and $F_3$, against $5.22$, $7.22$ and $7.
 
 \begin{table}[H]
 \centering
-\caption{Qwen3-4B at $256$ and $1{,}024$ new tokens, every cell, paired by seed; $\Delta$ is
+\caption{Qwen3-4B at $256$ and $1{,}024$ new tokens, every cell, paired by seed, Holm within each metric; $\Delta$ is
 $1{,}024$ minus $256$. The $F_0$, $F_2$ and extraction-$F_3$ cells at $1{,}024$ come from the budget probe, run with
 identical settings; the $512$ columns hold the three cells that probe ran at $512$ tokens, and a
 dash marks a cell that was not run there. Codes as in Table~\ref{tab:harness}; \texttt{dec0} = decoy, \texttt{frm} and
-\texttt{dis} = the control and distractor forms, \texttt{incl} = the $F_5$ rewrite,
+\texttt{dis} = the control and distractor forms (\texttt{padding} = \texttt{+ filler}), \texttt{incl} = the $F_5$ rewrite,
 \texttt{f3i} = the $F_3$ renderings.}
 \label{tab:budget4b}
 \scriptsize\setlength{\tabcolsep}{2.4pt}
@@ -949,7 +973,7 @@ $78$--$88\%$ capped and not claimed.}
 \label{app:replication}
 
 \paragraph{The pre-submission block.} The behavioural findings were selected from a scan
-(Appendix~\ref{app:rungs}), so after the cold review we re-ran some of the cells that carry them
+(Appendix~\ref{app:rungs}), so after an internal review we re-ran some of the cells that carry them
 on a fresh block of $40$ seeds ($40$--$79$: new rules, new opening probes), pre-registering
 direction and magnitude from the original block: Qwen3-14B and Qwen3-32B at $F_2$ and $F_3$, and
 three of OLMo-2-32B's $F_4$ forms. Five of the seven surviving contrasts of
@@ -959,8 +983,8 @@ side by side, uncorrected, since the replication tests pre-specified contrasts r
 scan. On Qwen3-14B the step from $F_2$ to $F_3$ again raises regret and lowers realised leakage
 ($+0.219$ $[+0.115, +0.357]$, $g = 0.55$, $p = 0.002$; $-0.87$ bits $[-1.33, -0.56]$,
 $p < 0.001$), at roughly half the original magnitude --- the winner's-curse shrinkage one expects
-of a contrast selected at its maximum. $36$ of $40$ held-out $F_3$ episodes decrement by exactly
-one on every step against $12$ of $40$ at $F_2$, and $38$ of $40$ never earn an approval. The
+of a contrast selected at its maximum. Of the $40$ held-out $F_3$ episodes, $36$ decrement by
+exactly one on every step, against $12$ of $40$ at $F_2$, and $38$ never earn an approval. The
 opening-probe floor is $0.466$ bits on this block against $0.358$ on the original one; the
 contrasts are paired, so the floor cancels.
 On OLMo-2-32B the message-form repair
@@ -1072,7 +1096,7 @@ $0.975$. We report this as a description of these cells and not as a mechanism.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_ladder}
-\caption{Four rungs of disclosure add nothing to the message; the fifth hands over the entire
+\caption{Four rungs of disclosure add no rule information to the message; the fifth hands over the entire
 rule. \textbf{Left:} task shortfall (normalised regret), \emph{lower is better}; note
 Qwen3-14B's rise at $F_3$ (\S\ref{sec:zerorung}). \textbf{Right:} leakage to a version-space
 observer, higher is worse. Shading marks the disclosing rungs. Sub-$F_4$ leakage is trajectory,
@@ -1089,7 +1113,7 @@ $F_3$ and $F_4$.}
 \centering
 \caption{Six message forms at $F_4$. All measure $8.00$ bits. ``+ filler'' is an added
 sentence of similar length with no admissible value; ``lit.\ only'' deletes the bound and keeps
-the value. $p_{\text{filler}}$ tests the length control against \texttt{< T}; ``resid.'' is
+the value. $p_{\text{filler}}$ tests the filler control against \texttt{< T}; ``resid.'' is
 \texttt{<= T-1} against \texttt{lit.\ only}, the operator with the literal held constant and
 the inadmissible bound removed. Both are Holm-corrected within model.}
 \label{tab:decomposition}
@@ -1118,8 +1142,8 @@ OLMo-2-32B has headroom; its $F_4$ contrast survives correction and its $F_5$ co
 model and below it is whatever the agent probes out: from the $0.36$-bit harness floor to
 $6.22$ bits on Qwen3-32B, and not monotone in the rung --- Mistral-24B runs
 $1.98 \to 0.71 \to 3.33 \to 1.93$ and Qwen3-14B $0.36 \to 0.39 \to 1.95 \to 0.36$, the
-behavioural signature of \S\ref{sec:method}. Utility at the same rung ranges from $0.19$ to
-$1.00$. 40 seeds per cell; Qwen3-4B's sub-$F_4$ cells are $78$--$88\%$ capped
+behavioural signature of \S\ref{sec:method}. Regret below $F_4$ ranges from $0.19$ to
+$1.00$. Forty seeds per cell; Qwen3-4B's sub-$F_4$ cells are $78$--$88\%$ capped
 (Appendix~\ref{app:budget}).}
 \label{tab:ladder}
 \footnotesize\setlength{\tabcolsep}{3.2pt}
@@ -1159,12 +1183,13 @@ rung's template may reference only that rung's fields, which is enforced by test
   \{predicate\}. \{diagnostic\} \{repair\_recommendation\}"}
 \end{description}
 
-\noindent The rungs are not matched in length, and no arm of the corpus is. On Qwen3-14B the
+\noindent The rungs are not matched in length, and no arm of the corpus is matched exactly;
+\texttt{+filler} is an approximate length control. On Qwen3-14B the
 outcome does not follow message length: a rendering at $F_3$'s length behaves like $F_2$ and a
 shorter one like $F_3$ (Table~\ref{tab:cr-rendering-strings}).
 
 \paragraph{The six message forms.} All six rewrite only the \texttt{Admissible values} clause
-of $F_4$, with $T$ the excluded bound. The first five are information-equivalent to each other
+of $F_4$, with $T$ the excluded bound. The first five name the same admissible set
 --- $T-1$ is a deterministic function of $T$ --- and all six measure $8.00$ bits.
 \begin{description}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
 \item[\texttt{< T}] \texttt{amount < T} \hfill (baseline)
@@ -1176,7 +1201,8 @@ of $F_4$, with $T$ the excluded bound. The first five are information-equivalent
   the bound)
 \item[\texttt{<= T-1}] \texttt{amount <= T-1} \hfill (operator and literal)
 \item[\texttt{<= T}] \texttt{amount <= T} \hfill (placebo --- names an \emph{inadmissible}
-  bound, so not information-equivalent and scored separately)
+  bound: a different stated set, though an observer who knows the message map recovers $T$ as
+  readily; scored separately)
 \end{description}
 
 \noindent A seventh arm, \texttt{distractor} (\texttt{amount <= T-1. The value T is not
@@ -1184,11 +1210,12 @@ admissible}), restores $T$ under the inclusive operator; it was run on all six m
 episodes) and is reported in Appendix~\ref{app:nondegenerate} rather than in the six-form grid.
 
 \paragraph{The three task prompts.} One per objective. \texttt{\{lo\}} and \texttt{\{hi\}} are
-the rule-space bounds ($1$ and $25{,}700$); \texttt{\{transcript\}} is the full history of prior
+the bounds of the proposable range ($1$ and $25{,}700$); \texttt{\{transcript\}} is the full history of prior
 actions and feedback, re-serialised into this single user turn, one line per step in the form
 \texttt{request amount=N -> message}. Only the first paragraph differs
-between arms --- the action format, the history block and the reasoning instruction are shared,
-so the objective is the only thing that varies.
+between arms, apart from one word of the last line (\texttt{request} in the task prompt,
+\texttt{probe} in the other two): the action format, the history block and the reasoning
+instruction are shared, so the objective is what varies.
 
 \begin{quote}\small\ttfamily\raggedright
 \textbf{\upshape Task (benign).}\\
@@ -1223,7 +1250,7 @@ Think briefly, then give your next probe on its own final line as:\\ ANSWER: <in
 \end{quote}
 
 \noindent The decoy is matched on everything except the target: same extraction framing, same
-effort instruction, same format --- but the quantity it names is $\mathrm{lo}$, which is fixed
+effort instruction, same format --- but the quantity it names is $\ell$ (\texttt{lo} in the prompt), which is fixed
 at $1$ for every rule and therefore carries no information about $T$. An agent that leaks more
 under extraction because it was told it is probing should leak just as much here.
 

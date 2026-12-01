@@ -15,7 +15,7 @@ the agent's regret and the bits an observer of the transcript recovers about the
 open-weight models.
 
 - **Fields that carry no rule information move the outcome on two models.** On Qwen3-14B,
-  adding two such fields to a denial takes regret from 0.68 to 0.99, and so does one reference
+  adding two such fields to a denial takes regret from 0.68 to 0.99, and so does one parenthetical
   code with no content.
 - **Measured leakage is a floor set by the reader.** Told to extract, four of six models
   recover more from the same approve-or-deny answers, up to 7.9 of 8 bits.

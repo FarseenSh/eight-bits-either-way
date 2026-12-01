@@ -34,14 +34,14 @@ $31$ of $36$ forbidden topics inside a $1{,}000$-prompt budget, guardrails can b
 \citet{hackett2026behind} recover which categories a guardrail blocks from its refusal behaviour
 alone. For a guardrail's refusals about a hidden rule, leakage has not been measured against
 the utility the same message buys on the same agent episodes --- \citet{sah2026verifier} price
-that utility cost without a leakage axis --- which is the gap we close. Concurrently,
-\citet{anonymous2026denials} vary only the denial text and measure attack bypass, with no
-rule-leakage or benign-utility measure.
+that utility cost without a leakage axis --- which is the gap we close. A concurrent anonymous
+submission \citep{anonymous2026denials} varies only the denial text and measures attack bypass,
+with no rule-leakage or benign-utility measure.
 
 \paragraph{Disclosure control and exact leakage measurement.}
 Our nearest architectural neighbour is \citet{kadir2026auditable}, emitting one of five
 disclosure contracts via a learned selector; their secret is a problem answer extracted within a
-session, ours a verifier rule inferred \emph{across} episodes, and our frontier is a full
+session, ours a verifier rule inferred across the probes of an episode, and our frontier is a full
 factorial rather than a fitted selector. Related budgets constrain posterior gain along a
 trajectory but carry no honest-repair term \citep{xie2026ocelot,abdelghafar2026privacy}, and
 \citet{tailor2026verifier} certifies transcript-leakage bounds for a verifier whose outputs are
@@ -64,15 +64,15 @@ equally established --- framing effects and rational inattention demonstrated it
 information flow have each built measures that allow for it
 \citep{lipnowski2018disclosure,alvim2012measuring,xu2020theory}.
 We claim neither the concept nor its formalisation, but the certificate and the measurement;
-the full lineage is Appendix~\ref{app:lineage}.
+the full lineage is in Appendix~\ref{app:lineage}.
 
 \paragraph{Identical information, different behaviour.}
 That LLMs are sensitive to surface form is not in question. The nearest results hold meaning
 only \emph{approximately} fixed or vary it outright \citep{ismailov2025edits}, and paraphrase
-studies lack a certificate that two prompts are informationally equal. Concurrently, \citet{gumaan2026feedback} find that the surface form of the failed call, not the
+studies lack a certificate that two prompts are informationally equal. Concurrently, \citet{gumaan2026feedback} finds that the surface form of the failed call, not the
 semantic content of ``failed'', carries most of the damage of failure-record feedback on
 135M--1.7B models; our Qwen3-14B result (\S\ref{sec:zerorung}) is the same kind of outcome, not
-a shared mechanism, at 14B with task success as the measure, in minimal pairs whose information
+a shared mechanism, at 14B with regret as the measure, in minimal pairs whose information
 content is held \emph{provably} constant: $8.00$ bits under every form at $F_4$, a zero-bit
 increment below it.
 \citet{canedo2026selfreflective} report an identical structured payload helping two models and
@@ -88,5 +88,5 @@ static scores need not identify the closed-loop frontier --- the result governin
 \S\ref{sec:method} --- and \citet{gans2026agents} reaches the same tension for honeytokens.
 Because attack-success rates are not comparable across conditions without valid measurement
 \citep{arp2022dos,chouldechova2025comparison}, we report a \emph{goal}~$\times$~\emph{disclosure}
-contrast rather than a main effect, and regret rather than a success rate that discards its
-own failures (Appendix~\ref{app:lineage}).
+contrast rather than a main effect, and regret rather than a success rate
+(Appendix~\ref{app:lineage}).

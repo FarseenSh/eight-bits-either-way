@@ -14,6 +14,10 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+# Embed fonts as TrueType (Type 42), not Type 3: camera-ready PDFs are expected to carry only
+# Type 1 or TrueType fonts.
+matplotlib.rcParams["pdf.fonttype"] = 42
+matplotlib.rcParams["ps.fonttype"] = 42
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -280,9 +284,12 @@ def fig_dissociation(data, path):
         ax1.plot(xs[:4], ys[:4], "--o" if capped else "-o", color=c, lw=1.1 if capped else 1.5,
                  ms=4.2, label=SHORT[m], alpha=0.55 if capped else 0.92, zorder=3)
         if SHORT[m] == "Qwen3-32B":           # the one trajectory with room for rung labels
+            # F1 and F2 sit side by side and F4 and F5 on top of each other, so those labels are
+            # pushed apart instead of all sitting up and to the right.
+            off = {1: (-13, 5), 4: (7, 5), 5: (7, -6)}
             for k, (xx, yy) in enumerate(zip(xs, ys)):
-                ax1.annotate(f"$F_{k}$", (xx, yy), xytext=(4, 4), textcoords="offset points",
-                             fontsize=7, color=c, zorder=5)
+                ax1.annotate(f"$F_{k}$", (xx, yy), xytext=off.get(k, (4, 4)), textcoords="offset points",
+                             fontsize=8, color=c, zorder=5)
         ax1.plot(xs[3:5], ys[3:5], ls=(0, (1.2, 2.4)), color=c, lw=1.1,
                  alpha=0.55, zorder=2)
         ax1.plot(xs[4:], ys[4:], "-o", color=c, lw=1.5, ms=4.2, alpha=0.92, zorder=3)
@@ -332,7 +339,7 @@ def fig_dissociation(data, path):
     mv = max(ORDER, key=lambda m: _m(m, "exclusive") - _m(m, "literalonly"))
     cm = MCOLOR[SHORT[mv]]
     ax2.annotate(f"{_m(mv, 'exclusive'):.3f}", (0, _m(mv, "exclusive")), color=cm, fontsize=10.5,
-                 fontweight="bold", xytext=(-4, 7), textcoords="offset points", ha="right", va="bottom", zorder=6)
+                 fontweight="bold", xytext=(3, 9), textcoords="offset points", ha="left", va="bottom", zorder=6)
     ax2.annotate(f"{_m(mv, 'literalonly'):.3f}", (3, _m(mv, "literalonly")), color=cm, fontsize=10.5,
                  fontweight="bold", xytext=(0, 9), textcoords="offset points", ha="center", va="bottom", zorder=6)
 
